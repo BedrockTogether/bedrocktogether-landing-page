@@ -80,9 +80,9 @@
 	<div class="footerLinks">
 		<a href="{{ '/' | relative_url }}">Home</a>
 		{% assign footer_pages = site.pages | sort: "nav_order" %}
-		{% for footer_page in footer_pages %}
+		{% for footer_page in footer_pages %}{% unless footer_page.nav_hidden %}
 			<a href="{{ footer_page.url | relative_url }}">{{ footer_page.nav_title | default: footer_page.title }}</a>
-		{% endfor %}
+		{% endunless %}{% endfor %}
 		{% if site.presskit_download_link %}
 			<a href="{{ site.presskit_download_link }}" target="_blank" rel="noopener">Press Kit</a>
 		{% endif %}

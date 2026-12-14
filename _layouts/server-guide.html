@@ -1,0 +1,132 @@
+---
+# Front matter comment to ensure Jekyll properly reads file.
+---
+{%- comment -%}
+  Server guide layout. Renders from site.data.servers, matched by page.server_slug.
+  The page content is split at <!-- endpoint -->: the part before it (H1 and opening
+  answer) comes first, then the endpoint card and console jump links, then the rest.
+  A record with kind: host (no shared address) gets no endpoint card.
+{%- endcomment -%}
+{%- assign server = site.data.servers | where: "slug", page.server_slug | first -%}
+{%- assign guide_parts = content | split: "<!-- endpoint -->" -%}
+{%- assign page_abs = site.url | append: page.url -%}
+<!DOCTYPE html>
+<html lang="en-us">
+
+{% include head.html %}
+
+<body class="subPageBody">
+    <div class="headerBackground subPageHeaderBackground">
+        <div class="container subPageContainer">
+        {% include header.html %}
+            <article class="page markdown-body">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+                        <li><a href="{{ '/guides/' | relative_url }}">Server guides</a></li>
+                        <li><span aria-current="page">{{ server.name }}</span></li>
+                    </ol>
+                </nav>
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+                        { "@type": "ListItem", "position": 2, "name": "Server guides", "item": "{{ site.url }}/guides/" },
+                        { "@type": "ListItem", "position": 3, "name": {{ server.name | jsonify }}, "item": "{{ page_abs }}" }
+                    ]
+                }
+                </script>
+
+                {{ guide_parts[0] }}
+
+                {% if server.kind == "server" and server.bedrock_address %}
+                <section class="endpointCard" aria-labelledby="endpoint-heading">
+                    <h2 id="endpoint-heading">Bedrock server address</h2>
+                    <dl>
+                        <dt>Address</dt>
+                        <dd>
+                            <code id="server-address">{{ server.bedrock_address }}</code>
+                            <button type="button" hidden data-copy-target="server-address" data-copy-label="address">Copy address</button>
+                        </dd>
+                        <dt>Port</dt>
+                        <dd>
+                            <code id="server-port">{{ server.bedrock_port }}</code>
+                            <button type="button" hidden data-copy-target="server-port" data-copy-label="port">Copy port</button>
+                        </dd>
+                    </dl>
+                    <p class="copyStatus" aria-live="polite" id="copy-status"></p>
+                    <p class="endpointSource">Source: <a href="{{ server.source_url }}" rel="noopener">{% if server.source_label %}{{ server.source_label }}{% else %}{{ server.name }}'s own instructions{% endif %}</a>, checked {{ server.checked | date: "%-d %b %Y" }}.</p>
+                {%- if server.port_note %}
+                    <p class="endpointSource">{{ server.port_note }}</p>
+                {%- endif %}
+                </section>
+                <script>
+                (function () {
+                    var status = document.getElementById("copy-status");
+                    var buttons = document.querySelectorAll("button[data-copy-target]");
+                    function select(el) {
+                        var range = document.createRange();
+                        range.selectNodeContents(el);
+                        var sel = window.getSelection();
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                    }
+                    for (var i = 0; i < buttons.length; i++) {
+                        (function (button) {
+                            button.hidden = false;
+                            button.addEventListener("click", function () {
+                                var el = document.getElementById(button.getAttribute("data-copy-target"));
+                                var label = button.getAttribute("data-copy-label");
+                                select(el);
+                                if (navigator.clipboard && navigator.clipboard.writeText) {
+                                    navigator.clipboard.writeText(el.textContent).then(function () {
+                                        status.textContent = "Copied";
+                                    }, function () {
+                                        status.textContent = "Press and hold to copy";
+                                    });
+                                } else {
+                                    status.textContent = "Press and hold to copy";
+                                }
+                            });
+                        })(buttons[i]);
+                    }
+                })();
+                </script>
+                {% endif %}
+
+                {% if server.consoles.size > 0 %}
+                <nav aria-label="Jump to your console">
+                    <ul class="consoleJump">
+                        {% for c in server.consoles %}
+                        <li><a href="#{{ c }}">{% case c %}{% when "xbox" %}Xbox{% when "playstation" %}PlayStation{% when "switch" %}Nintendo Switch{% endcase %}</a></li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                {% endif %}
+
+                {{ guide_parts[1] }}
+
+                <aside class="serverFooter">
+                    <p>Last checked {{ server.checked | date: "%-d %B %Y" }}. Source: <a href="{{ server.operator_url }}" rel="noopener">{{ server.name }}</a>.</p>
+                    <p>BedrockTogether is not affiliated with {{ server.name }}. It is an independent app and this guide is not an official {{ server.name }} page.</p>
+                    <p>
+                        Console guides: <a href="{{ '/how-to-join-minecraft-server-xbox/' | relative_url }}">Xbox</a> ·
+                        <a href="{{ '/how-to-join-minecraft-server-playstation/' | relative_url }}">PlayStation</a> ·
+                        <a href="{{ '/how-to-join-minecraft-server-nintendo-switch/' | relative_url }}">Switch</a>.
+                        Problems: <a href="{{ '/troubleshooting/#lan-game-missing' | relative_url }}">the LAN game does not appear</a> ·
+                        <a href="{{ '/troubleshooting/#join-fails' | relative_url }}">the join fails</a> ·
+                        <a href="{{ '/troubleshooting/#friends-broadcast-missing' | relative_url }}">the Friends broadcast is missing</a> ·
+                        <a href="{{ '/troubleshooting/#after-minecraft-update' | relative_url }}">after a Minecraft update</a>.
+                    </p>
+                </aside>
+            </article>
+            {% include downloadcta.html %}
+            {% include footer.html %}
+        </div>
+        {% include appstoreimages.html %}
+    </div>
+</body>
+
+</html>

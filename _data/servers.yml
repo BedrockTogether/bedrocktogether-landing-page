@@ -1,0 +1,59 @@
+# Server guide records. Validated by tools/validate_site.rb.
+# Only records with published: true get a public page (see _servers/ and _pages/).
+# Evidence: primary operator pages read on the checked date.
+
+- slug: opblocks
+  name: OPBlocks
+  kind: server
+  published: true
+  summary: "A server with Prison, Skyblock, Survival and Creative modes that Bedrock players can join. The Cobblemon and GTA Craft modpacks are Java Edition only."
+  operator_url: https://opblocks.com/how-to-play/
+  source_url: https://opblocks.com/how-to-play/
+  source_quote: "Enter bedrock.opblocks.com as the server address and 19132 as the port, then save."
+  checked: 2026-12-14
+  bedrock_address: bedrock.opblocks.com
+  bedrock_port: 19132
+  java_address: play.opblocks.com
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Operator page says Updated December 1, 2026. Not tested with BedrockTogether on a console. The operator also documents a custom DNS method."
+
+- slug: aternos
+  name: Aternos
+  kind: host
+  published: true
+  summary: "Aternos is a free server host. Every server has its own address and port, shown on the owner's Aternos Server page, so this guide shows no shared address."
+  operator_url: https://support.aternos.org/en/1071-connect-to-your-server-from-a-playstation-or-xbox
+  source_url: https://support.aternos.org/en/1071-connect-to-your-server-from-a-playstation-or-xbox
+  source_quote: "Open BedrockTogether and enter the address and port shown on the Server page."
+  checked: 2026-12-14
+  bedrock_address: null
+  bedrock_port: null
+  java_address: null
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Aternos says its console method works only on PlayStation and Xbox; Nintendo Switch is not supported. Geyser servers use Bedrock port 19132, which can differ from the port on the Server page."
+
+- slug: donutsmp
+  name: DonutSMP
+  kind: server
+  published: true
+  summary: "A survival server that Bedrock players can join at donutsmp.net. It uses the same host as Java Edition."
+  operator_url: https://store.donutsmp.net/
+  source_url: https://store.donutsmp.net/
+  source_label: "DonutSMP website (address)"
+  source_quote: "DONUTSMP.NET"
+  port_note: "The port was confirmed by the BedrockTogether owner. DonutSMP does not state it in its documentation."
+  checked: 2026-12-14
+  bedrock_address: donutsmp.net
+  bedrock_port: 19132
+  java_address: donutsmp.net
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Address shown on operator site (store.donutsmp.net header: DONUTSMP.NET); port 19132 confirmed by the BedrockTogether owner, not stated in operator docs; no device test. Operator pages verify.donutsmp.net and support.donutsmp.net were readable; they give no Bedrock address or port."
