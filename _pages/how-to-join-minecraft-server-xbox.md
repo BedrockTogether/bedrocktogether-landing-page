@@ -25,7 +25,7 @@ No PC. No DNS rerouting. No router configuration.
 * An Xbox with Minecraft Bedrock Edition
 * An iPhone, iPad or Android phone with [BedrockTogether](#get-the-app) installed
 * Both devices on **the same Wi-Fi network**
-* Minecraft **1.26.60 or newer**, and Android 8.0+ or iOS 15+ on your phone
+* Minecraft **1.26.70 or newer**, and Android 8.0+ or iOS 15+ on your phone
 * The server's **IP address and port** (most Bedrock servers use port `19132`)
 
 ## Step by step
@@ -47,7 +47,7 @@ Once you are in the server and playing, you can close the app on your phone.
 
 The usual causes are the phone and console being on different networks, client
 isolation switched on in the router, or the app being put to sleep in the background.
-Each of those has a fix on the [troubleshooting page](/troubleshooting/).
+Each of those has a fix in [the LAN game does not appear](/troubleshooting/#lan-game-missing). If the game appears but the join fails, see [the join fails](/troubleshooting/#join-fails).
 
 ## Frequently asked
 
@@ -64,6 +64,10 @@ broadcast method (Android only).
 
 **Can my friends join too?** Each player runs BedrockTogether on their own phone and
 joins the same server address.
+
+**Joining a specific server?** See the [server guides](/guides/), for example
+[OPBlocks](/servers/opblocks/) or [Aternos](/guides/aternos/). After a Minecraft update,
+see [troubleshooting](/troubleshooting/#after-minecraft-update).
 
 ## Get the app
 

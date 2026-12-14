@@ -25,7 +25,7 @@ No PC. No DNS rerouting. No router configuration.
 * A PlayStation with Minecraft Bedrock Edition
 * An iPhone, iPad or Android phone with [BedrockTogether](#get-the-app) installed
 * Both devices on **the same Wi-Fi network**
-* Minecraft **1.26.60 or newer**, and Android 8.0+ or iOS 15+ on your phone
+* Minecraft **1.26.70 or newer**, and Android 8.0+ or iOS 15+ on your phone
 * The server's **IP address and port** (most Bedrock servers use port `19132`)
 
 ## Step by step
@@ -45,8 +45,9 @@ After you have loaded into the server you can close the app.
 ## If the server does not appear
 
 Most failures come down to the two devices not really sharing a network, router client
-isolation, or the phone suspending the app. The [troubleshooting
-page](/troubleshooting/) walks through each one.
+isolation, or the phone suspending the app. [The LAN game does not
+appear](/troubleshooting/#lan-game-missing) walks through each one; if the game appears but
+the join fails, see [the join fails](/troubleshooting/#join-fails).
 
 ## Frequently asked
 
@@ -57,13 +58,17 @@ play on your console — BedrockTogether does not change that.
 
 **"Unable to connect to world" on PlayStation?** The app's own help suggests going to
 your console **Settings → Account management → Restore Licenses**, and setting your
-Minecraft skin to Alex or Steve. More on the [troubleshooting page](/troubleshooting/).
+Minecraft skin to Alex or Steve. More in [the join fails](/troubleshooting/#join-fails).
 
 **Do I need to change my PlayStation's DNS?** No. That was the old workaround.
 BedrockTogether does not touch DNS, so there is nothing to set and nothing to revert.
 
 **Do I have to keep my phone nearby?** Only until you have joined. Once you are playing
 on the server, the app has done its job and can be closed.
+
+**Joining a specific server?** See the [server guides](/guides/), for example
+[OPBlocks](/servers/opblocks/) or [Aternos](/guides/aternos/). After a Minecraft update,
+see [troubleshooting](/troubleshooting/#after-minecraft-update).
 
 ## Get the app
 

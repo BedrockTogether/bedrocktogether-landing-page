@@ -33,16 +33,17 @@ use DNS.
 
 ## Which consoles does it work on?
 
-Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5 all work with the
-LAN method. Nintendo Switch needs the
+Xbox One, Xbox Series S and Series X, and PlayStation 4 and PlayStation 5 work with the
+LAN method, from the iPhone or the Android app. Nintendo Switch needs the
 [Friends broadcast](/how-to-join-minecraft-server-nintendo-switch/) instead, because the
-Switch does not display LAN games. That broadcast is **Android only**; on iPhone and
-iPad it is not available. It also works on mobile and PC editions.
-<!-- TODO owner: Switch on iOS / Alternative -->
+Switch does not display LAN games. That broadcast is a beta, **Android only**; on iPhone
+and iPad it is not available.
+
+{% include compatibility.html %}
 
 ## Which Minecraft and phone versions are supported?
 
-Minecraft **1.26.60 and newer**. Your phone needs Android 8.0 or newer, or iOS 15 or
+Minecraft **1.26.70 and newer**. Your phone needs Android 8.0 or newer, or iOS 15 or
 newer.
 
 ## Why doesn't the normal method work on Nintendo Switch?
@@ -65,12 +66,16 @@ the one you play on. The app warns you about this before sign-in, and we mean it
 
 ## Do the phone and the console need to be on the same Wi-Fi?
 
-For the LAN method, yes — that is the whole mechanism. For the broadcast method, no.
+For the LAN method (Xbox and PlayStation), yes. That is the whole mechanism, and on iOS
+the Local Network permission must be allowed. For the Friends broadcast (Android, Switch)
+the phone needs internet but does not need to be on the console's network, because the
+broadcast goes over Xbox Live. That part has not yet been device-tested.
 
 ## Do I have to leave the app open the whole time I play?
 
-No. Keep it running until you have joined the server. Once you are in and playing, the
-app has finished its work and you can close it.
+No. Keep BedrockTogether open and on screen until you have joined the server, because it
+stops when you switch away from it. Once you are in and playing, the app has finished its
+work and you can close it. Allowing notifications does not keep it running.
 
 ## What port should I use?
 
@@ -135,7 +140,7 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Which consoles does BedrockTogether work on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5 work with the LAN method. Nintendo Switch needs the Xbox Live Friends broadcast instead, because the Switch does not display LAN games. The Friends broadcast is available on Android only; on iPhone and iPad it is not available. Minecraft 1.26.60 or newer is required."
+        "text": "Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5 work with the LAN method. Nintendo Switch needs the Xbox Live Friends broadcast instead, because the Switch does not display LAN games. The Friends broadcast is available on Android only; on iPhone and iPad it is not available. Minecraft 1.26.70 or newer is required."
       }
     },
     {
@@ -159,7 +164,7 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Do the phone and the console need to be on the same Wi-Fi network?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For the LAN method, yes — that is the whole mechanism. For the Xbox Live broadcast method, no."
+        "text": "For the LAN method (Xbox and PlayStation), yes, that is the whole mechanism. For the Friends broadcast on Android and Switch, the phone needs internet but not the console's network, because the broadcast goes over Xbox Live; this has not yet been device-tested."
       }
     },
     {
@@ -167,7 +172,7 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Which Minecraft version does BedrockTogether support?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Minecraft 1.26.60 and newer. The phone needs Android 8.0 or newer, or iOS 15 or newer."
+        "text": "Minecraft 1.26.70 and newer. The phone needs Android 8.0 or newer, or iOS 15 or newer."
       }
     },
     {
@@ -175,7 +180,7 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Do I have to leave the app open while I play?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only until you have joined the server. Once you are in and playing you can close the app."
+        "text": "Keep the app open and on screen until you have joined the server, because it stops when you switch away. Once you are in and playing you can close the app."
       }
     },
     {
