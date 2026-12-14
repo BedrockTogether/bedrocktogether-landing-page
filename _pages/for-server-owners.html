@@ -1,0 +1,147 @@
+---
+layout: page
+title: "Console Join Links for Minecraft Server Owners"
+nav_title: Server owners
+nav_order: 7
+description: "Free share link, button, Discord message and QR code that help your players join your Minecraft Bedrock server from Xbox, PlayStation and Switch."
+permalink: /for-server-owners/
+seo:
+  type: WebPage
+---
+{%- comment -%}
+  Owner kit. Everything is rendered from site.data.servers (published, kind: server,
+  join_link: true), so an owner can only ever share a link to a reviewed record.
+  Without JavaScript every kit is shown in full with plain, copyable text. With it:
+  search, a live preview with a custom button label, copy buttons and reset.
+  Generated markup is escaped twice over: Liquid escapes the data at build time and
+  assets/js/owner-kit.js escapes the owner's label before it goes into any snippet.
+{%- endcomment -%}
+{%- assign kits = site.data.servers | where: "published", true | where: "kind", "server" | where: "join_link", true -%}
+{%- assign default_label = "Join on PlayStation, Xbox & Switch" -%}
+
+<h1>Help your players join from Xbox, PlayStation and Switch</h1>
+
+<p>Console players can't type a server address into Minecraft Bedrock. Give them one link
+instead. It opens a page with your verified address and port, copy buttons, the free
+BedrockTogether app for iPhone and Android, and the steps for their console. Once the app
+supports these links (we are testing it now) the same link will open the server details in
+the app, and players still choose when to start.</p>
+
+<p>It is free. You don't need to link back to us, nothing is ranked by payment, and a
+listing is not an endorsement by either side.</p>
+
+<h2 id="find-your-server">1. Find your server</h2>
+
+<div class="ownerSearch" hidden>
+    <label for="owner-search">Server name or address</label>
+    <input id="owner-search" type="search" autocomplete="off" spellcheck="false" placeholder="for example DonutSMP">
+    <p id="owner-search-status" class="ownerSearchStatus" role="status" aria-live="polite"></p>
+</div>
+
+<p>Verified servers with a share link:
+{% for k in kits %}<a href="#kit-{{ k.slug }}">{{ k.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.
+Not listed? <a href="#request">Ask for a listing</a>.</p>
+
+<h2 id="kits">2. Copy what you need</h2>
+
+{% for k in kits %}
+{%- assign join_url = site.url | append: '/join/' | append: k.slug | append: '/' -%}
+{%- assign guide_url = site.url | append: '/servers/' | append: k.slug | append: '/' -%}
+<section class="ownerKit" id="kit-{{ k.slug }}" data-kit data-server="{{ k.slug }}" data-placement="owner_kit"
+    data-name="{{ k.name | escape }}" data-search="{{ k.name | downcase | escape }} {{ k.slug }} {{ k.bedrock_address | downcase }}"
+    data-url="{{ join_url }}" data-address="{{ k.bedrock_address }}" data-port="{{ k.bedrock_port }}" data-copy-scope>
+    <h3>{{ k.name | escape }}</h3>
+    <p class="ownerKitFacts">Address <code>{{ k.bedrock_address }}</code>, port <code>{{ k.bedrock_port }}</code>. Checked {{ k.checked | date: "%-d %B %Y" }} against <a href="{{ k.source_url }}" rel="noopener">{% if k.source_label %}{{ k.source_label | escape }}{% else %}{{ k.name | escape }}'s own instructions{% endif %}</a>. Something wrong? <a href="mailto:{{ site.email_address }}?subject={{ 'Correction: ' | append: k.name | uri_escape }}">Tell us</a>.</p>
+
+    <p class="ownerPreviewLabel">Preview</p>
+    <div class="ownerPreview">
+        <a class="ownerButtonPreview" data-preview href="{{ join_url }}">{{ default_label | escape }}</a>
+    </div>
+
+    <div class="ownerControls" hidden data-controls>
+        <label for="label-{{ k.slug }}">Button text</label>
+        <input id="label-{{ k.slug }}" type="text" maxlength="60" value="{{ default_label | escape }}" data-label-input>
+        <button type="button" class="ownerReset" data-reset>Reset</button>
+    </div>
+
+    <dl class="ownerSnippets">
+        <dt><label for="url-{{ k.slug }}">Share link</label></dt>
+        <dd>
+            <input id="url-{{ k.slug }}" type="text" readonly value="{{ join_url }}">
+            <button type="button" class="copyButton" hidden data-copy-target="url-{{ k.slug }}" data-copy-label="Link" data-bt-event="owner_copy_link">Copy</button>
+        </dd>
+
+        <dt><label for="html-{{ k.slug }}">HTML button for your website</label></dt>
+        <dd>
+            <textarea id="html-{{ k.slug }}" readonly rows="2" data-snippet="html">&lt;a href=&quot;{{ join_url }}&quot;&gt;{{ default_label | escape | escape }}&lt;/a&gt;</textarea>
+            <button type="button" class="copyButton" hidden data-copy-target="html-{{ k.slug }}" data-copy-label="HTML" data-bt-event="owner_copy_html">Copy</button>
+        </dd>
+
+        <dt><label for="discord-{{ k.slug }}">Message for Discord</label></dt>
+        <dd>
+            <textarea id="discord-{{ k.slug }}" readonly rows="6" data-snippet="discord">**Playing on Xbox, PlayStation or Switch?**
+1. Get the free BedrockTogether app on your phone (same Wi-Fi as your console).
+2. Open {{ join_url }} for our address and port: `{{ k.bedrock_address }}` / `{{ k.bedrock_port }}`
+3. In Minecraft, go to Play → Worlds and join the LAN game.</textarea>
+            <button type="button" class="copyButton" hidden data-copy-target="discord-{{ k.slug }}" data-copy-label="Discord message" data-bt-event="owner_copy_discord">Copy</button>
+        </dd>
+
+        <dt><label for="steps-{{ k.slug }}">Short console steps</label></dt>
+        <dd>
+            <textarea id="steps-{{ k.slug }}" readonly rows="5">Join {{ k.name }} from Xbox, PlayStation or Switch:
+1. Put your phone and console on the same Wi-Fi.
+2. In the free BedrockTogether app, LAN tab, enter {{ k.bedrock_address }} and port {{ k.bedrock_port }}, then tap Watch Ad and Run (Pro: Run).
+3. On the console: Minecraft → Play → Worlds → join the LAN game.
+Full guide: {{ guide_url }}</textarea>
+            <button type="button" class="copyButton" hidden data-copy-target="steps-{{ k.slug }}" data-copy-label="Steps" data-bt-event="owner_copy_steps">Copy</button>
+        </dd>
+
+        <dt>QR code</dt>
+        <dd class="ownerQr">
+            <img src="{{ '/assets/qr/' | append: k.slug | append: '.svg' | relative_url }}" width="120" height="120" loading="lazy" alt="QR code for {{ join_url }}">
+            <span>
+                <a href="{{ '/assets/qr/' | append: k.slug | append: '.png' | relative_url }}" download="{{ k.slug }}-join-qr.png" data-bt-event="owner_qr_download">Download PNG</a> ·
+                <a href="{{ '/assets/qr/' | append: k.slug | append: '.svg' | relative_url }}" download="{{ k.slug }}-join-qr.svg" data-bt-event="owner_qr_download">SVG</a><br>
+                Opens {{ join_url | remove_first: 'https://' }}
+            </span>
+        </dd>
+    </dl>
+    <p class="copyStatus" role="status" aria-live="polite"></p>
+</section>
+{% endfor %}
+
+<p id="owner-no-match" class="answerBlock" hidden>No verified server matches that search. <a href="#request">Ask for a listing</a>.</p>
+
+<h2 id="request">Your server is not listed</h2>
+
+<p>Ask for a listing by email. Send only public details: what players already see on your
+website or Discord.</p>
+
+<ul>
+    <li>Server name and its public website</li>
+    <li>Bedrock address and port</li>
+    <li>A public page where you publish them (we check the values against it)</li>
+    <li>A contact address for questions about the listing</li>
+</ul>
+
+<p><a class="ownerMail" href="mailto:{{ site.email_address }}?subject={{ 'Server listing request' | uri_escape }}&amp;body={{ 'Server name:%0D%0APublic website:%0D%0ABedrock address:%0D%0ABedrock port:%0D%0APublic page that shows the address:%0D%0AContact:%0D%0A' }}" data-bt-event="owner_listing_request">Request a listing</a></p>
+
+<p>What happens next:</p>
+<ol>
+    <li><strong>Submitted:</strong> your email arrives. Nothing is published yet.</li>
+    <li><strong>Reviewed:</strong> we check the address and port against your public page and that the server accepts Bedrock players.</li>
+    <li><strong>Published:</strong> the guide, the share link and this kit go live, with the date we checked. We never publish a submission without that review.</li>
+</ol>
+
+<h2 id="partnership">Partnerships</h2>
+
+<p>Paid placement exists only inside the app, in the Partnered Servers list, and it is
+labelled there. It has nothing to do with the guides or share links on this site. For a
+partnership, email <a href="mailto:{{ site.email_address }}?subject={{ 'Partnership inquiry' | uri_escape }}" data-bt-event="owner_partnership">{{ site.email_address }}</a>
+with the subject "Partnership inquiry".</p>
+
+<p class="ownerFootnote">BedrockTogether is an independent app and is not affiliated with the servers listed here.
+Players need Minecraft 1.26.70 or newer and their console's online multiplayer subscription.</p>
+
+<script src="{{ '/assets/js/owner-kit.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/join.js' | relative_url }}" defer></script>
