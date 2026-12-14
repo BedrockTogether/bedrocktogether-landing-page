@@ -38,6 +38,14 @@ presskit_download_link                    :                                     
 playstore_pro_link                        : https://play.google.com/store/apps/details?id=pl.extollite.bedrocktogetherapppro   # Android Pro (separate paid app).
 discord_link                              : https://discord.gg/PDEfcUaKFj
 
+# Opening /join/<slug>/ links in the app (iOS Universal Links, Android App Links).
+# Keep false until a RELEASE build on that platform has been checked end to end
+# (see docs in the growth handoff). While false the guides and join pages show
+# store links and the manual steps only, and never claim the app will open.
+app_links:
+  ios: false
+  android: false
+
 app_icon                                  : /assets/appicon.png                        # Automatically populates if not set and if iOS app ID is set.  Otherwise enter path to icon file manually.
 app_name                                  : BedrockTogether                            # Automatically populates if not set and if iOS app ID is set.  Otherwise enter manually.
 app_price                                 : Free                                       # Automatically populates if not set and if iOS app ID is set.  Otherwise enter manually.
@@ -143,7 +151,14 @@ exclude:
   - .bundle
   - node_modules
 
+# Served as-is: the iOS association file. Jekyll skips dot folders unless listed.
+include:
+  - .well-known
+
 collections:
+  join:
+    output: true
+    permalink: /join/:name/
   pages:
     output: true
     permalink: /:path/

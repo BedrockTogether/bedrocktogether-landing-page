@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BVC62Z6K38.pl.extollite.BedrockTogether"],
+        "components": [
+          { "/": "/join/?*", "comment": "Share link for one verified server: /join/<slug>/" }
+        ]
+      }
+    ]
+  }
+}

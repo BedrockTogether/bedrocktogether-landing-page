@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /api/servers.json
+sitemap: false
+---
+{%- comment -%}
+  Machine-readable registry for the apps: the published servers that have a share link.
+  An app opening /join/<slug>/ looks the slug up here and shows exactly this name, address
+  and port. Nothing from the link itself is trusted beyond the slug.
+{%- endcomment -%}
+{%- assign joinable = site.data.servers | where: "published", true | where: "kind", "server" | where: "join_link", true -%}
+{
+  "version": 1,
+  "servers": [
+{%- for s in joinable %}
+    {
+      "slug": {{ s.slug | jsonify }},
+      "name": {{ s.name | jsonify }},
+      "address": {{ s.bedrock_address | jsonify }},
+      "port": {{ s.bedrock_port | jsonify }},
+      "guide": {{ site.url | append: '/servers/' | append: s.slug | append: '/' | jsonify }},
+      "checked": {{ s.checked | date: "%Y-%m-%d" | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

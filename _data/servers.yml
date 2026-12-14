@@ -1,5 +1,11 @@
-# Server guide records. Validated by tools/validate_site.rb.
+# Verified public server registry: the one source for the guides, the /join/ share links,
+# the owner kit (/for-server-owners/), the QR images (tools/make_qr.rb) and the machine-readable
+# registry the apps read (/api/servers.json). Validated by tools/validate_site.rb.
 # Only records with published: true get a public page (see _servers/ and _pages/).
+# join_link: true gives a published kind: server record a share link at /join/<slug>/ (a _join/
+#   page file and assets/qr/<slug>.svg must exist). Never for a host: hosts have no shared address.
+#   Setting it back to false withdraws the link: the page goes, the URL returns the 404 page.
+# modes: optional list of modes the operator documents as Bedrock-playable.
 # Evidence: primary operator pages read on the checked date.
 
 - slug: opblocks
@@ -14,6 +20,12 @@
   bedrock_address: bedrock.opblocks.com
   bedrock_port: 19132
   java_address: play.opblocks.com
+  join_link: true
+  modes:
+    - Prison
+    - Skyblock
+    - Survival
+    - Creative
   consoles:
     - xbox
     - playstation
@@ -52,6 +64,7 @@
   bedrock_address: donutsmp.net
   bedrock_port: 19132
   java_address: donutsmp.net
+  join_link: true
   consoles:
     - xbox
     - playstation

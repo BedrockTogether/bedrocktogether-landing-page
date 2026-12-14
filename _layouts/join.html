@@ -1,0 +1,50 @@
+---
+# Front matter comment to ensure Jekyll properly reads file.
+---
+{%- comment -%}
+  /join/<slug>/: the share link for one verified server. A utility page, not a search page:
+  noindex, out of the sitemap, and it points at the guide, which stays the page for search.
+
+  When the app is installed and its links are verified (iOS Universal Links, Android App
+  Links), the system hands this URL to the app before this page loads. Anyone who lands here
+  instead (no app, an old app, link opening turned off, a desktop, or a tap from another page
+  on this site, which iOS keeps in the browser) gets everything needed to join by hand.
+  No redirect and no automatic store opening, so there is nothing to loop.
+{%- endcomment -%}
+{%- assign server = site.data.servers | where: "slug", page.join_slug | first -%}
+{%- assign guide_path = '/servers/' | append: server.slug | append: '/' -%}
+<!DOCTYPE html>
+<html lang="en-us">
+
+{% include head.html %}
+
+<body class="subPageBody">
+    <div class="headerBackground subPageHeaderBackground">
+        <div class="container subPageContainer">
+        {% include header.html %}
+            <article class="page markdown-body joinPage">
+                <h1>Join {{ server.name }} from your console</h1>
+                <p class="joinLead">{{ server.name }} works on Xbox, PlayStation and Nintendo Switch through BedrockTogether, a free app for iPhone, iPad and Android. Your phone and console need to be on the same Wi-Fi.</p>
+
+                {% include joincard.html server=server steps_anchor="steps" placement="join" %}
+
+                <h2 id="steps">Steps</h2>
+                <ol class="joinSteps">
+                    <li>Put your phone and your console on the <strong>same Wi-Fi network</strong> (not a guest network, not mobile data).</li>
+                    <li>Open <strong>BedrockTogether</strong> and stay on the <strong>LAN</strong> tab. Enter <code>{{ server.bedrock_address }}</code> as the IP and <code>{{ server.bedrock_port }}</code> as the port.</li>
+                    <li>Tap <strong>Watch Ad and Run</strong> (in Pro: <strong>Run</strong>). Keep the app open and the screen on.</li>
+                    <li>On your console, open Minecraft, go to <strong>Play</strong>, then the <strong>Worlds</strong> tab, and join the LAN game.</li>
+                </ol>
+                <p>Your console found the LAN game but joining fails? Check the address, port and game version, then follow <a href="{{ '/troubleshooting/#join-fails' | relative_url }}">the join fails</a>. No LAN game at all? See <a href="{{ '/troubleshooting/#lan-game-missing' | relative_url }}">the LAN game does not appear</a>.</p>
+                <p>Every console needs its online multiplayer subscription: Xbox, {{ site.data.subscriptions.xbox }}; PlayStation, {{ site.data.subscriptions.playstation }}; Nintendo Switch, {{ site.data.subscriptions.switch }}. You need Minecraft 1.26.70 or newer.</p>
+
+                <p class="joinBack"><a href="{{ guide_path | relative_url }}">Read the full {{ server.name }} guide</a> · <a href="{{ '/guides/' | relative_url }}">All server guides</a></p>
+                <p class="joinDisclaimer">BedrockTogether is not affiliated with {{ server.name }}. Address and port: <a href="{{ server.source_url }}" rel="noopener">{% if server.source_label %}{{ server.source_label }}{% else %}{{ server.name }}'s own instructions{% endif %}</a>, checked {{ server.checked | date: "%-d %B %Y" }}.</p>
+            </article>
+            {% include footer.html %}
+        </div>
+    </div>
+    <script src="{{ '/assets/js/join.js' | relative_url }}" defer></script>
+</body>
+
+</html>

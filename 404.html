@@ -4,8 +4,18 @@ title: "Page not found"
 permalink: /404.html
 description: "This page does not exist. Go back to the BedrockTogether home page or the server guides."
 sitemap: false
+noindex: true
 ---
 
 # Page not found
 
-We could not find that page. Go to the [home page](/) or browse the [server guides](/guides/).
+<p id="join-missing" class="answerBlock" hidden>This join link is not available. The server may have been withdrawn from the guides, or the link may be mistyped. Look for the server in the <a href="/guides/">server guides</a>.</p>
+
+We could not find that page. If you followed a join link, the server may no longer be
+listed. Go to the [home page](/) or browse the [server guides](/guides/).
+
+<script>
+if (location.pathname.indexOf("/join/") === 0) {
+    document.getElementById("join-missing").hidden = false;
+}
+</script>
