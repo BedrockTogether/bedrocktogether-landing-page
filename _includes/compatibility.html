@@ -32,6 +32,8 @@
 					{%- endcase -%}
 					{%- if rec.method == "LAN" -%}<br>Found under Play, Worlds (LAN Games).{%- endif -%}
 					{%- if rec.method == "Friends" -%}<br>Found under Play, Friends tab.{%- endif -%}
+					{%- assign sub_name = site.data.subscriptions[rec.console] -%}
+					{%- if rec.supported != "no" and sub_name -%}<br>Needs {{ sub_name }}.{%- endif -%}
 					{%- if rec.min_minecraft -%}<br>Minecraft {{ rec.min_minecraft }} or newer.{%- endif -%}
 					{%- if rec.supported != "no" -%}
 					<br>Same Wi-Fi: {{ rec.same_network }}

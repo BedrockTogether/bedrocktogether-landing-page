@@ -26,6 +26,7 @@ No PC. No DNS rerouting. No router configuration.
 * An iPhone, iPad or Android phone with [BedrockTogether](#get-the-app) installed
 * Both devices on **the same Wi-Fi network**
 * Minecraft **1.26.70 or newer**, and Android 8.0+ or iOS 15+ on your phone
+* **An Xbox Game Pass membership that includes online multiplayer** (needed to join servers)
 * The server's **IP address and port** (most Bedrock servers use port `19132`)
 
 ## Step by step

@@ -73,7 +73,9 @@ Still no game? Follow the console guide: [Xbox](/how-to-join-minecraft-server-xb
 
 At this point the app has done its job. The problem is between you and the server.
 
-**First check:** the address and port you entered in the app. Most Bedrock servers use
+**First check:** the subscription. Without it Minecraft cannot join online servers. Xbox needs an Xbox Game Pass membership that includes online multiplayer, PlayStation needs PlayStation Plus, and Nintendo Switch needs Nintendo Switch Online.
+
+Next, the address and port you entered in the app. Most Bedrock servers use
 `19132`. If the server publishes a different port, it must be entered exactly.
 
 **Expected result:** you are transferred straight to the real server. If the server
@@ -174,6 +176,7 @@ Turn logging off again when you are done.
 
 * Android 8.0 or newer, or iOS 15 or newer
 * Minecraft 1.26.70 or newer
+* The console's online multiplayer subscription. Xbox: an Xbox Game Pass membership that includes online multiplayer. PlayStation: PlayStation Plus. Nintendo Switch: Nintendo Switch Online.
 
 ## Still stuck?
 

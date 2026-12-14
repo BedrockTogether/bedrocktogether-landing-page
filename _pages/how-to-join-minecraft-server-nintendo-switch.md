@@ -66,6 +66,7 @@ work, but that part is **not yet device-tested**.
 * An Android phone (Android 8.0 or newer) with BedrockTogether installed
 * Minecraft **1.26.70 or newer**
 * **A throwaway Microsoft account** with an Xbox profile (gamertag) on it
+* **Nintendo Switch Online** (needed to join servers)
 * The server's IP address and port
 
 ## Step by step

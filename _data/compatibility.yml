@@ -16,6 +16,7 @@
   same_network: "Yes. The phone and the console must be on the same Wi-Fi, and iOS must allow the Local Network permission. No VPN on the phone."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
   prerequisites:
+    - "Online multiplayer subscription: An Xbox Game Pass membership that includes online multiplayer"
     - "Server IP and port (usually 19132)"
     - "Local Network permission for BedrockTogether on iOS"
     - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
@@ -34,6 +35,7 @@
   same_network: "Yes. The phone and the console must be on the same Wi-Fi, and iOS must allow the Local Network permission. No VPN on the phone."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
   prerequisites:
+    - "Online multiplayer subscription: PlayStation Plus"
     - "Server IP and port (usually 19132)"
     - "Local Network permission for BedrockTogether on iOS"
     - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
@@ -67,6 +69,7 @@
   same_network: "Yes. The phone and the console must be on the same Wi-Fi."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
   prerequisites:
+    - "Online multiplayer subscription: An Xbox Game Pass membership that includes online multiplayer"
     - "Server IP and port (usually 19132)"
     - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
   account_warning: false
@@ -84,6 +87,7 @@
   same_network: "Yes. The phone and the console must be on the same Wi-Fi."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
   prerequisites:
+    - "Online multiplayer subscription: PlayStation Plus"
     - "Server IP and port (usually 19132)"
     - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
   account_warning: false
@@ -101,6 +105,7 @@
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
   prerequisites:
+    - "Online multiplayer subscription: Nintendo Switch Online"
     - "A separate Microsoft account with an Xbox gamertag (never your main account)"
     - "The broadcast gamertag must be a friend of the account you play on"
     - "Free app: a rewarded ad before the broadcast; Pro: none"
@@ -122,6 +127,7 @@
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
   prerequisites:
+    - "Online multiplayer subscription: An Xbox Game Pass membership that includes online multiplayer"
     - "Use it as the alternative when LAN does not show the game"
     - "A separate Microsoft account with an Xbox gamertag (never your main account)"
     - "The broadcast gamertag must be a friend of the account you play on"
@@ -143,6 +149,7 @@
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
   prerequisites:
+    - "Online multiplayer subscription: PlayStation Plus"
     - "Use it as the alternative when LAN does not show the game"
     - "A separate Microsoft account with an Xbox gamertag (never your main account)"
     - "The broadcast gamertag must be a friend of the account you play on"

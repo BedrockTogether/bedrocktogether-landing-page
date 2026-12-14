@@ -41,6 +41,8 @@
 
                 {{ guide_parts[0] }}
 
+                <p class="beforeYouStart"><strong>Before you start:</strong> every console needs its online multiplayer subscription to join servers. Xbox: {{ site.data.subscriptions.xbox }}. PlayStation: {{ site.data.subscriptions.playstation }}. Nintendo Switch: {{ site.data.subscriptions.switch }}.</p>
+
                 {% if server.kind == "server" and server.bedrock_address %}
                 <section class="endpointCard" aria-labelledby="endpoint-heading">
                     <h2 id="endpoint-heading">Bedrock server address</h2>

@@ -26,6 +26,10 @@ No. Everything runs on your phone. Older ways of getting console Minecraft onto 
 server needed a computer running a proxy, or a change to your console's DNS settings.
 BedrockTogether needs neither.
 
+## Do I need Game Pass / PlayStation Plus / Nintendo Switch Online? {#subscription}
+
+Yes. Every console needs its online multiplayer subscription to join servers. Xbox: an Xbox Game Pass membership that includes online multiplayer. PlayStation: PlayStation Plus. Nintendo Switch: Nintendo Switch Online.
+
 ## Do I need to change my console's DNS settings?
 
 No, and you should undo them if an older guide had you set them. BedrockTogether does not
