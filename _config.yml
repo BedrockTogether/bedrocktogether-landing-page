@@ -135,6 +135,13 @@ exclude:
   - CNAME
   - tools
   - .github
+  # A custom exclude list replaces Jekyll's defaults, so re-add what CI needs
+  # skipped (setup-ruby bundler-cache installs gems into vendor/bundle).
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - .bundle
+  - node_modules
 
 collections:
   pages:
