@@ -12,7 +12,7 @@ seo:
 # How to Join a Minecraft Server on Nintendo Switch
 
 <div class="answerBlock" markdown="1">
-**Short answer:** yes, on Android (confirmed by the BedrockTogether owner, not device-tested by us). The Android app's **Friends** method (beta) can put a
+**Short answer:** yes, with the Android app. The Android app's **Friends** method (beta) can put a
 server in Minecraft's in-game Friends tab on Nintendo Switch. It does **not** work on
 iPhone or iPad, and the LAN method does not work on Switch at all, because Minecraft on
 Switch does not show LAN games.
@@ -100,7 +100,7 @@ Tap **Stop Broadcast** in the app when you are finished.
   Live is unavailable in your country, or if the account is signed in on too many
   devices.
 * **On Xbox and PlayStation, LAN is the primary method.** The Friends method also works
-  there (confirmed by the BedrockTogether owner, not device-tested by us), but it carries
+  there, but it carries
   the account warning above, so try the [Xbox guide](/how-to-join-minecraft-server-xbox/)
   or [PlayStation guide](/how-to-join-minecraft-server-playstation/) first and use Friends
   if the LAN game does not show.

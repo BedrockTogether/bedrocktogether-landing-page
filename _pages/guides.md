@@ -3,7 +3,7 @@ layout: page
 title: "Minecraft Server Guides for Console"
 nav_title: Guides
 nav_order: 5.5
-description: "Step-by-step guides for joining specific Minecraft Bedrock servers from PS5 and Xbox with BedrockTogether, plus Aternos hosting."
+description: "Step-by-step guides for joining specific Minecraft Bedrock servers from PS5, Xbox and Switch with BedrockTogether, plus Aternos hosting."
 permalink: /guides/
 seo:
   type: WebPage

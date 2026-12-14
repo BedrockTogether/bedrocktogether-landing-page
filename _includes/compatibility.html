@@ -4,6 +4,7 @@
 {%- endcomment -%}
 {%- assign compat_consoles = "xbox,playstation,switch" | split: "," -%}
 {%- if include.console -%}{%- assign compat_consoles = include.console | split: "," -%}{%- endif -%}
+{%- assign compat_platforms = "ios,android" | split: "," -%}
 {%- assign compat_latest = site.data.compatibility | map: "checked" | sort | last -%}
 <div class="compatTableWrap">
 <table class="compatTable">
@@ -19,7 +20,7 @@
 	{%- for c in compat_consoles -%}
 		<tr>
 			<th scope="row">{% case c %}{% when "xbox" %}Xbox{% when "playstation" %}PlayStation (PS4, PS5){% when "switch" %}Nintendo Switch{% endcase %}</th>
-			{%- for p in "ios,android" | split: "," -%}
+			{%- for p in compat_platforms -%}
 				{%- assign recs = site.data.compatibility | where: "app_platform", p | where: "console", c -%}
 				<td>
 				{%- if recs.size > 0 -%}
@@ -37,7 +38,7 @@
 					<br>Keep the app open: {{ rec.phone_can_close }}
 					{%- endif -%}
 					{%- if rec.account_warning -%}<br><strong>Use a separate Microsoft account: the account you sign in with could be banned.</strong>{%- endif -%}
-					<br><small>Status: {{ rec.status }}, checked {{ rec.checked | date: "%-d %B %Y" }}.</small></p>
+					<br><small>{% case rec.status %}{% when "owner-confirmed" %}Confirmed by the BedrockTogether team{% when "code-verified" %}Checked against the app code{% when "device-tested" %}Tested on a console{% else %}Documented{% endcase %}, checked {{ rec.checked | date: "%-d %B %Y" }}.</small></p>
 {%- endfor -%}
 				{%- else -%}
 					Not listed

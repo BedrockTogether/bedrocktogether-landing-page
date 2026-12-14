@@ -11,7 +11,7 @@
 - app_platform: ios
   console: xbox
   method: LAN
-  supported: yes
+  supported: "yes"
   min_minecraft: "1.26.70"
   same_network: "Yes. The phone and the console must be on the same Wi-Fi, and iOS must allow the Local Network permission. No VPN on the phone."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
@@ -29,7 +29,7 @@
 - app_platform: ios
   console: playstation
   method: LAN
-  supported: yes
+  supported: "yes"
   min_minecraft: "1.26.70"
   same_network: "Yes. The phone and the console must be on the same Wi-Fi, and iOS must allow the Local Network permission. No VPN on the phone."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
@@ -47,7 +47,7 @@
 - app_platform: ios
   console: switch
   method: none
-  supported: no
+  supported: "no"
   min_minecraft: null
   same_network: "Not applicable"
   phone_can_close: "Not applicable"
@@ -62,7 +62,7 @@
 - app_platform: android
   console: xbox
   method: LAN
-  supported: yes
+  supported: "yes"
   min_minecraft: "1.26.70"
   same_network: "Yes. The phone and the console must be on the same Wi-Fi."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
@@ -79,7 +79,7 @@
 - app_platform: android
   console: playstation
   method: LAN
-  supported: yes
+  supported: "yes"
   min_minecraft: "1.26.70"
   same_network: "Yes. The phone and the console must be on the same Wi-Fi."
   phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
@@ -96,7 +96,7 @@
 - app_platform: android
   console: switch
   method: Friends
-  supported: beta
+  supported: "beta"
   min_minecraft: "1.26.70"
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
@@ -117,7 +117,7 @@
 - app_platform: android
   console: xbox
   method: Friends
-  supported: beta
+  supported: "beta"
   min_minecraft: "1.26.70"
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
@@ -138,7 +138,7 @@
 - app_platform: android
   console: playstation
   method: Friends
-  supported: beta
+  supported: "beta"
   min_minecraft: "1.26.70"
   same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."

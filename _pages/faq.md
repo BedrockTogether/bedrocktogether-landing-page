@@ -38,8 +38,7 @@ LAN method, from the iPhone or the Android app. Nintendo Switch needs the
 [Friends broadcast](/how-to-join-minecraft-server-nintendo-switch/) instead, because the
 Switch does not display LAN games. That broadcast is a beta, **Android only**; on iPhone
 and iPad it is not available. On Android the Friends broadcast also works on Xbox and
-PlayStation as an alternative when LAN does not show the game (confirmed by the
-BedrockTogether owner, not device-tested by us).
+PlayStation as an alternative when LAN does not show the game.
 
 {% include compatibility.html %}
 

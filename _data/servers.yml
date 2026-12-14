@@ -47,7 +47,7 @@
   source_url: https://store.donutsmp.net/
   source_label: "DonutSMP website (address)"
   source_quote: "DONUTSMP.NET"
-  port_note: "The port was confirmed by the BedrockTogether owner. DonutSMP does not state it in its documentation."
+  port_note: "Port 19132 confirmed by the BedrockTogether team; the DonutSMP website lists only the address."
   checked: 2026-12-14
   bedrock_address: donutsmp.net
   bedrock_port: 19132

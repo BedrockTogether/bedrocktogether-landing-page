@@ -111,7 +111,7 @@ Array(compat).each_with_index do |c, i|
   fail!("#{tag}: bad app_platform") unless %w[ios android].include?(c["app_platform"])
   fail!("#{tag}: bad console") unless CONSOLES.include?(c["console"])
   fail!("#{tag}: bad method") unless %w[LAN Friends none].include?(c["method"])
-  fail!("#{tag}: bad supported") unless [true, false, "beta"].include?(c["supported"])
+  fail!("#{tag}: bad supported") unless %w[yes no beta].include?(c["supported"]) # quoted strings: bare yes/no parse as booleans
   fail!("#{tag}: bad status #{c['status'].inspect}") unless %w[code-verified documented device-tested owner-confirmed].include?(c["status"])
   fail!("#{tag}: account_warning must be true or false") unless [true, false].include?(c["account_warning"])
   fail!("#{tag}: Friends records must carry the account warning") if c["method"] == "Friends" && c["account_warning"] != true
@@ -196,6 +196,18 @@ id_cache = {}
 ids_for = lambda do |f|
   id_cache[f] ||= File.read(f).scan(/\b(?:id|name)="([^"]+)"/).flatten.to_set
 end
+# rendered compatibility tables: one cell per platform, no unmatched rows
+html_files.each do |f|
+  File.read(f).scan(%r{<table class="compatTable">.*?</table>}m).each do |tbl|
+    rel = f.sub(site_dir, "")
+    fail!("#{rel}: compatibility table has an unmatched cell (Not listed)") if tbl.include?("Not listed")
+    tbl.scan(%r{<tr>.*?</tr>}m).each do |row|
+      cells = row.scan(/<t[hd][\s>]/).size
+      fail!("#{rel}: compatibility table row has #{cells} cells, expected 3") unless cells == 3
+    end
+  end
+end
+
 html_files.each do |f|
   page_dir = File.dirname(f)
   rel_page = "/" + f.sub(site_dir + "/", "").sub(/index\.html\z/, "")
