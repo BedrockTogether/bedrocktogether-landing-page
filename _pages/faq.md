@@ -37,12 +37,12 @@ use DNS.
 
 ## Which consoles does it work on?
 
-Xbox One, Xbox Series S and Series X, and PlayStation 4 and PlayStation 5 work with the
-LAN method, from the iPhone or the Android app. Nintendo Switch needs the
-[Friends broadcast](/how-to-join-minecraft-server-nintendo-switch/) instead, because the
-Switch does not display LAN games. That broadcast is a beta, **Android only**; on iPhone
-and iPad it is not available. On Android the Friends broadcast also works on Xbox and
-PlayStation as an alternative when LAN does not show the game.
+Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5, and Nintendo
+Switch all work with the LAN method, from the iPhone or the Android app: the server shows
+up in Minecraft under **Play**, then **Worlds**, with your phone on the same Wi-Fi. On
+Android the beta [Friends broadcast](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start)
+is an alternative on all three consoles when LAN does not show the game. It needs a
+separate Microsoft account and is not in the iPhone and iPad app.
 
 {% include compatibility.html %}
 
@@ -52,10 +52,12 @@ Minecraft **1.26.70 and newer**. Your phone needs Android 8.0 or newer, or iOS 1
 newer.
 
 ## Why doesn't the normal method work on Nintendo Switch?
+<a id="why-doesnt-the-normal-method-work-on-nintendo-switch"></a>
 
-Minecraft on Switch does not list LAN games at all, so there is nothing for the app to
-appear in. The **Friends** broadcast method (Android app) goes through Xbox Live instead.
-Read the account warning on that page before you use it.
+It does. The normal LAN method works on Nintendo Switch, from the iPhone and the Android
+app: the server appears in Minecraft under **Play**, then **Worlds**, as on Xbox and
+PlayStation. Follow the [Switch guide](/how-to-join-minecraft-server-nintendo-switch/). The
+Android Friends method is only an alternative, and it carries an account warning.
 
 ## Will I get banned for using this?
 
@@ -71,8 +73,8 @@ the one you play on. The app warns you about this before sign-in, and we mean it
 
 ## Do the phone and the console need to be on the same Wi-Fi?
 
-For the LAN method (Xbox and PlayStation), yes. That is the whole mechanism, and on iOS
-the Local Network permission must be allowed. For the Friends broadcast (Android, Switch)
+For the LAN method (Xbox, PlayStation and Switch), yes. That is the whole mechanism, and on iOS
+the Local Network permission must be allowed. For the Android Friends broadcast
 the phone needs internet but does not need to be on the console's network, because the
 broadcast goes over Xbox Live. That part has not yet been device-tested.
 
@@ -145,15 +147,15 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Which consoles does BedrockTogether work on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5 work with the LAN method. Nintendo Switch needs the Xbox Live Friends broadcast instead, because the Switch does not display LAN games. The Friends broadcast is available on Android only; on iPhone and iPad it is not available. Minecraft 1.26.70 or newer is required."
+        "text": "Xbox One, Xbox Series S and Series X, PlayStation 4 and PlayStation 5 work with the LAN method. Nintendo Switch works with the LAN method too, on iPhone and Android, under Play, Worlds. On Android the Friends broadcast is a beta alternative that needs a separate Microsoft account. Minecraft 1.26.70 or newer is required."
       }
     },
     {
       "@type": "Question",
-      "name": "Why doesn't the LAN method work on Nintendo Switch?",
+      "name": "Does the LAN method work on Nintendo Switch?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Minecraft on Nintendo Switch does not list LAN games at all, so there is nothing for the app to appear in. The Friends broadcast method (Android app) goes through Xbox Live instead."
+        "text": "Yes. The LAN method works on Nintendo Switch from iPhone and Android: the server appears in Minecraft under Play, Worlds, with the phone on the same Wi-Fi. The Android Friends broadcast is only an alternative."
       }
     },
     {
@@ -169,7 +171,7 @@ See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
       "name": "Do the phone and the console need to be on the same Wi-Fi network?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For the LAN method (Xbox and PlayStation), yes, that is the whole mechanism. For the Friends broadcast on Android and Switch, the phone needs internet but not the console's network, because the broadcast goes over Xbox Live; this has not yet been device-tested."
+        "text": "For the LAN method (Xbox, PlayStation and Switch), yes, that is the whole mechanism. For the Android Friends broadcast, the phone needs internet but not the console's network, because the broadcast goes over Xbox Live; this has not yet been device-tested."
       }
     },
     {

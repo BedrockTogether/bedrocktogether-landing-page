@@ -10,9 +10,9 @@ seo:
 
 # How to join OPBlocks on PS5, Xbox and Switch
 
-You can join OPBlocks from Minecraft Bedrock Edition on PlayStation and Xbox by entering
+You can join OPBlocks from Minecraft Bedrock Edition on PlayStation, Xbox and Nintendo Switch by entering
 its Bedrock address and port in BedrockTogether on your phone, then joining the LAN game
-it creates. On Nintendo Switch, use the Android Friends method described below. The
+it creates. The same LAN method works on Nintendo Switch, in the Worlds tab. The
 address and port come from OPBlocks's own instructions.
 
 <!-- endpoint -->
@@ -43,7 +43,7 @@ appear](/troubleshooting/#lan-game-missing). Full steps: [PlayStation guide](/ho
 
 
 **LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
-Switch section below for the full warning.
+Android alternative section in the [Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) for the full warning.
 
 ## Xbox {#xbox}
 
@@ -63,20 +63,23 @@ appear](/troubleshooting/#lan-game-missing). Full steps: [Xbox guide](/how-to-jo
 
 
 **LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
-Switch section below for the full warning.
+Android alternative section in the [Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) for the full warning.
 
 ## Nintendo Switch {#switch}
 
-**Warning: the Switch route uses a separate Microsoft account, because the account you
-sign in with could be banned. Never use your main account.** Read the [full warning in the
-Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start)
-before you sign in anywhere.
+1. **Put your phone and your Switch on the same Wi-Fi network.**
+2. **Open BedrockTogether** on your iPhone, iPad or Android phone and stay on the **LAN** tab. Enter `bedrock.opblocks.com` and port `19132`.
+3. **Tap "Watch Ad and Run"** (in Pro: "Run"). Keep the app open and the screen on.
+4. **On your Switch, start Minecraft**, open **Play**, then the **Worlds** tab, and join the
+   LAN game.
 
-Switch cannot see LAN games, so use the **Friends** method (beta) in the **Android** app:
-open the **Friends** tab, enter the address and port, tap "Sign in and Broadcast", then on
-your Switch open Minecraft, **Play**, **Friends** tab and join. It is not available on
-iPhone or iPad. The [Switch guide](/how-to-join-minecraft-server-nintendo-switch/) has the
-steps.
+**Expected result:** you are transferred to OPBlocks and arrive at the hub. After you are in, you can close the app. Full steps: [Switch guide](/how-to-join-minecraft-server-nintendo-switch/).
+
+**Android alternative:** if the LAN game does not show, the beta **Friends** method in the
+Android app is an option. **Warning: it needs a separate Microsoft account, because the
+account you sign in with could be banned. Never use your main account.** Read the [full
+warning](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) before
+you sign in anywhere.
 
 ## Other ways to connect
 

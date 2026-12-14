@@ -23,7 +23,7 @@ cases below. Pick the one that matches what you see:
 <a id="the-server-does-not-show-up-in-the-worlds-tab"></a>
 
 This is the most common problem, and it is almost always the network rather than the
-app. It applies to the LAN method on Xbox and PlayStation.
+app. It applies to the LAN method on Xbox, PlayStation and Nintendo Switch.
 
 **First check:** the phone and the console must really be on the same network. Not just
 "both on Wi-Fi at home". Many routers broadcast a main network and a **guest network**
@@ -40,8 +40,8 @@ listed in Minecraft under **Play**, then the **Worlds** tab, as a LAN game.
   isolation*, *client isolation*, *Wireless isolation* or *Guest mode* and turn it off
   for the network both devices use. This is on by default on a lot of hotel, dorm and
   campus Wi-Fi, and you usually cannot change it there. On Android you can try the
-  [Friends method](/how-to-join-minecraft-server-nintendo-switch/) instead, which does
-  not rely on the local network. It is beta and works on Xbox and PlayStation too,
+  [Friends method](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) instead, which does
+  not rely on the local network. It is beta and works on Xbox, PlayStation and Switch,
   but it carries an account-ban warning.
 * **Keep the app open and on screen.** The app stops the LAN world as soon as it leaves
   the screen. If you locked your phone or switched to another app, the LAN world
@@ -52,9 +52,9 @@ listed in Minecraft under **Play**, then the **Worlds** tab, as a LAN game.
 * **On iOS, check the Local Network permission.** iOS asks once for permission to find
   devices on your local network. If you tapped "Don't Allow", nothing will ever show up.
   Fix it in **Settings → BedrockTogether → Local Network**.
-* **On Nintendo Switch, this will never work.** The Switch does not display LAN games at
-  all. On Android, use the [Friends method](/how-to-join-minecraft-server-nintendo-switch/).
-  On iPhone and iPad the Friends broadcast is not available.
+* **On Nintendo Switch, look under Play, Worlds.** The Switch shows the LAN game in the
+  same **Worlds** tab as Xbox and PlayStation, with the phone on the same Wi-Fi. See the
+  [Switch guide](/how-to-join-minecraft-server-nintendo-switch/).
 * **The app says the port is already in use.** The LAN world is advertised from your
   phone on UDP port `7551`, and only one app can use it at a time. Fully close Minecraft
   on that device and any other server apps, then start BedrockTogether again.
@@ -107,8 +107,8 @@ See the console guide for the steps: [Xbox](/how-to-join-minecraft-server-xbox/)
 ## The Friends broadcast is missing (Android) {#friends-broadcast-missing}
 <a id="broadcast-problems-friends-tab-android"></a>
 
-The Xbox Live Friends broadcast is **Android only** and still beta. On iPhone and iPad
-it is not available. Remember the warning: sign in only with a **separate** Microsoft
+The Xbox Live Friends broadcast is an **Android-only** alternative to LAN and still beta. On
+iPhone and iPad use the LAN method. Remember the warning: sign in only with a **separate** Microsoft
 account, never your main one, because the account you sign in with could be banned.
 
 **First check:** the broadcasting gamertag has to be a friend of the account you play on.
@@ -116,7 +116,7 @@ Add it from your console first.
 
 **Expected result:** while the broadcast is running, the app accepts friend requests
 automatically (about every 20 seconds), and the game appears in Minecraft's **Friends**
-tab on your Switch.
+tab on your console.
 
 **Next step:** match what the app shows.
 
@@ -135,7 +135,7 @@ tab on your Switch.
   server. The broadcast stops when the app leaves the screen. Allowing notifications
   does not keep it running.
 
-Steps and the account warning are in the [Switch guide](/how-to-join-minecraft-server-nintendo-switch/).
+Steps and the account warning are in the [Switch guide's Friends section](/how-to-join-minecraft-server-nintendo-switch/).
 If the broadcast still does not show, ask on the [Discord]({{ site.discord_link }}).
 
 ## It stopped working after a Minecraft update {#after-minecraft-update}

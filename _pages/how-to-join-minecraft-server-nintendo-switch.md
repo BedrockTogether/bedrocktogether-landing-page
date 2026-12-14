@@ -4,7 +4,7 @@ title: How to Join a Minecraft Server on Nintendo Switch
 nav_title: Switch
 nav_order: 3
 include_in_header: true
-description: "Nintendo Switch cannot see LAN games. The Android app's Friends method (beta) lists your server in Minecraft's Friends tab. Not on iPhone. Read the warning first."
+description: "Join any Minecraft Bedrock server on Nintendo Switch from your iPhone or Android phone. BedrockTogether shows the server as a LAN game under Play, Worlds. The Android Friends method (beta) is an alternative."
 seo:
   type: Article
 ---
@@ -12,20 +12,69 @@ seo:
 # How to Join a Minecraft Server on Nintendo Switch
 
 <div class="answerBlock" markdown="1">
-**Short answer:** yes, with the Android app. The Android app's **Friends** method (beta) can put a
-server in Minecraft's in-game Friends tab on Nintendo Switch. It does **not** work on
-iPhone or iPad, and the LAN method does not work on Switch at all, because Minecraft on
-Switch does not show LAN games.
+**Short answer:** yes, on both iPhone and Android. BedrockTogether runs on your phone and shows
+your server as a LAN game in Minecraft on Switch, under **Play → Worlds**, exactly as on
+Xbox and PlayStation. Your phone and the Switch must be on the same Wi-Fi. On Android, the
+**Friends** method (beta) is an alternative, but it needs a separate Microsoft account.
 </div>
 
 {% include compatibility.html console="switch" %}
 
-BedrockTogether broadcasts your server over Xbox Live so that it shows up in Minecraft's
-in-game **Friends** tab, which the Switch *does* read. This is the **Friends** tab in
-the app, and it is still marked **BETA**. It can also be switched off remotely if
-something goes wrong.
+Minecraft on Switch lists LAN games, and BedrockTogether pretends to be one. You join it and
+the app transfers you to the real server. No PC, no DNS changes, no router settings.
 
-## Read this before you start {#read-this-before-you-start}
+## What you need
+
+* A Nintendo Switch, Switch Lite or Switch OLED with Minecraft Bedrock Edition
+* An iPhone, iPad or Android phone with BedrockTogether installed
+* Both devices on **the same Wi-Fi network**
+* Minecraft **1.26.70 or newer**, and Android 8.0+ or iOS 15+ on your phone
+* **Nintendo Switch Online** (needed to join servers)
+* The server's **IP address and port** (most Bedrock servers use port `19132`)
+
+## Step by step (LAN, iPhone and Android)
+
+1. **Connect your phone and your Switch to the same Wi-Fi.** A guest network, or a phone
+   still on mobile data, will not work.
+2. **Open BedrockTogether** and stay on the **LAN** tab.
+3. **Type the server address** into the IP field and the port into the port field.
+   If the server lists no port, use `19132`.
+4. **Tap "Watch Ad and Run"** (in Pro: "Run"). The app confirms that the server is running.
+   Leave the app open and your phone awake for now.
+5. **On your Switch, start Minecraft** and open **Play**, then the **Worlds** tab. Your
+   server appears there as a joinable LAN game.
+6. **Select it.** You will be transferred straight to the real server.
+
+Once you are in the server and playing, you can close the app on your phone.
+
+If the game does not appear, see [the LAN game does not appear](/troubleshooting/#lan-game-missing).
+
+## Does it work on iPhone? {#iphone}
+
+Yes. The LAN method works on iPhone and iPad exactly as on Android. iOS asks for the
+**Local Network** permission the first time; allow it. The Friends method below is Android
+only, but you do not need it for the Switch.
+
+## Does my phone need the same Wi-Fi? {#same-wifi}
+
+For the LAN method, yes: the phone and the Switch must be on the same Wi-Fi network, with
+no VPN on the phone. For the Android Friends method it is not needed, because the
+broadcast goes over Xbox Live. We have not yet device-tested that.
+
+## Do I need to keep the app open? {#keep-app-open}
+
+Yes, until you are in the server. Keep BedrockTogether open and on screen while you join
+from the Switch: the app stops the LAN game (or the broadcast) when you switch away from
+it. Once you are in and playing, you can close the app.
+
+## Android alternative: the Friends method (beta)
+
+If the LAN game does not show up, for example because your Wi-Fi isolates devices, the
+Android app (free and Pro) has a **Friends** tab. It broadcasts your server over Xbox Live
+so that it appears in Minecraft's in-game **Friends** tab. It is still marked **BETA** and
+can be switched off remotely. It is not in the iPhone and iPad app.
+
+### Read this before you start {#read-this-before-you-start}
 
 > **Use a separate Microsoft account. Not your main one.**
 >
@@ -36,40 +85,16 @@ something goes wrong.
 > This is the same warning the app shows you before sign-in. We would rather you read
 > it twice than lose an account you care about.
 
-If that trade-off is not acceptable to you, do not use this method. On Xbox and
-PlayStation the [LAN method](/how-to-join-minecraft-server-xbox/) carries no such
-caveat, and you should prefer it there.
+If that trade-off is not acceptable to you, do not use this method. LAN carries no such
+caveat.
 
-## Does it work on iPhone? {#iphone}
+### What you need for Friends
 
-No. The Friends method is only in the Android app (free and Pro). The iPhone and iPad app
-has the LAN method only, and the LAN method cannot work on Switch. If you only have an
-iPhone, use an Android phone for the Switch.
-
-## Does my phone need the same Wi-Fi? {#same-wifi}
-
-For the Friends method the phone needs an internet connection but does not need to be on
-the Switch's network, because the broadcast goes over Xbox Live. We have checked this
-against the app code but have **not yet device-tested** it. If you are not sure, put
-both on the same Wi-Fi.
-
-## Do I need to keep the app open? {#keep-app-open}
-
-Yes, until you are in the server. Keep BedrockTogether open and on screen while you join
-from the Switch: the app stops the broadcast when you switch away from it. Allowing
-notifications does not change that. Closing the app after you are playing is expected to
-work, but that part is **not yet device-tested**.
-
-## What you need
-
-* A Nintendo Switch, Switch Lite or Switch OLED with Minecraft Bedrock Edition
 * An Android phone (Android 8.0 or newer) with BedrockTogether installed
-* Minecraft **1.26.70 or newer**
 * **A throwaway Microsoft account** with an Xbox profile (gamertag) on it
-* **Nintendo Switch Online** (needed to join servers)
 * The server's IP address and port
 
-## Step by step
+### Steps for Friends
 
 1. **Open BedrockTogether** and switch to the **Friends** tab.
 2. **Enter the server IP and port** you want to play on.
@@ -85,26 +110,18 @@ work, but that part is **not yet device-tested**.
 
 Tap **Stop Broadcast** in the app when you are finished.
 
-## Notes and limits
+### Notes and limits for Friends
 
 * **The account must be a friend of the account you play on.** Add the broadcast
   gamertag as a friend from your Switch first, otherwise its game will not be listed.
   While the broadcast runs, the app accepts friend requests automatically (about every
   20 seconds), so give it a moment after you send one.
-* **Keep the app open until you are in the server.** It stops the broadcast if you switch
-  away from it. If Android asks for notification permission, that is only used while you
-  sign in; it does not keep the broadcast running.
 * **The free app shows a rewarded ad before the broadcast starts.** BedrockTogether Pro
   does not.
 * **Some accounts cannot broadcast.** The app tells you if a guardian must allow online
   play (`account.microsoft.com/family`), if the account has an unfinished step, if Xbox
   Live is unavailable in your country, or if the account is signed in on too many
   devices.
-* **On Xbox and PlayStation, LAN is the primary method.** The Friends method also works
-  there, but it carries
-  the account warning above, so try the [Xbox guide](/how-to-join-minecraft-server-xbox/)
-  or [PlayStation guide](/how-to-join-minecraft-server-playstation/) first and use Friends
-  if the LAN game does not show.
 * **It is beta.** Broadcasting is occasionally unavailable; the app will tell you when
   that happens.
 * **If the account does get banned,** do not reuse it. Sign out and use another
@@ -112,22 +129,20 @@ Tap **Stop Broadcast** in the app when you are finished.
 
 ## Frequently asked
 
-**Is there a way to do this without an extra account?** Not on Switch. The console gives
-no LAN listing and no server address field, so Xbox Live is the only route in.
+**Do I need an extra account?** Not for LAN. Only the Android Friends method needs a
+separate Microsoft account.
 
-**Will my main account get banned for joining?** The warning is about the account doing
-the *broadcasting*, which is the one running inside the app. That is why it should never
-be your main account.
+**Will this get me banned?** The LAN method uses Minecraft's ordinary local-network
+discovery. The Friends warning is about the account doing the *broadcasting*, which is
+the one running inside the app. That is why it should never be your main account.
 
-**Does the Switch need to be on the same Wi-Fi?** See [the answer above](#same-wifi).
-
-**Joining a specific server?** See the [server guides](/guides/) for OPBlocks and Aternos,
-or the [troubleshooting page](/troubleshooting/#friends-broadcast-missing) if the
-broadcast does not show up.
+**Joining a specific server?** See the [server guides](/guides/) for OPBlocks, DonutSMP
+and Aternos, or the [troubleshooting page](/troubleshooting/) if the game does not show
+up.
 
 See also: [Xbox guide](/how-to-join-minecraft-server-xbox/) ·
 [PlayStation guide](/how-to-join-minecraft-server-playstation/) ·
-[Troubleshooting](/troubleshooting/#friends-broadcast-missing) · [FAQ](/faq/)
+[Troubleshooting](/troubleshooting/) · [FAQ](/faq/)
 
 *BedrockTogether is not affiliated with or endorsed by Nintendo, Microsoft, Mojang or
 Xbox.*

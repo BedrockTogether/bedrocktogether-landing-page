@@ -36,7 +36,7 @@
     - xbox
     - playstation
     - switch
-  notes: "Aternos says its console method works only on PlayStation and Xbox; Nintendo Switch is not supported. Geyser servers use Bedrock port 19132, which can differ from the port on the Server page."
+  notes: "Aternos says its own console method works only on PlayStation and Xbox; BedrockTogether's LAN method also works on Nintendo Switch. Geyser servers use Bedrock port 19132, which can differ from the port on the Server page."
 
 - slug: donutsmp
   name: DonutSMP

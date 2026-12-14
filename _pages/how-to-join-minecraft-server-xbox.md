@@ -60,13 +60,13 @@ there is nothing to change and nothing to undo.
 
 **Will this get me banned?** The LAN method uses Minecraft's ordinary local-network
 discovery — the same mechanism as playing on a world hosted by someone in your house.
-See the [FAQ](/faq/) for the separate warning that applies to the Nintendo Switch
-broadcast method (Android only).
+See the [FAQ](/faq/) for the separate warning that applies to the Android Friends
+method.
 
 **Can my friends join too?** Each player runs BedrockTogether on their own phone and
 joins the same server address.
 
-**LAN not showing up?** On Android the beta [Friends method](/how-to-join-minecraft-server-nintendo-switch/) is an alternative. It needs a separate Microsoft account because the account you sign in with could be banned. Read the warning first.
+**LAN not showing up?** On Android the beta [Friends method](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) is an alternative. It needs a separate Microsoft account because the account you sign in with could be banned. Read the warning first.
 
 **Joining a specific server?** See the [server guides](/guides/), for example
 [OPBlocks](/servers/opblocks/) or [Aternos](/guides/aternos/). After a Minecraft update,

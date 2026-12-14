@@ -3,8 +3,8 @@
 # NOTHING here is device-tested by us: status is "code-verified" or "owner-confirmed", never "device-tested".
 # owner-confirmed = confirmed by the BedrockTogether owner on 2026-12-14, not tested by the site team.
 # Android covers the free app and BedrockTogether Pro (identical for these methods).
-# Android Friends (beta) works on Xbox, PlayStation and Switch per the owner (owner-confirmed).
-# LAN stays the primary method on Xbox and PlayStation; Friends is the alternative and carries the account warning.
+# LAN works on Xbox, PlayStation and Switch on iOS and Android (Switch confirmed by the owner 2026-12-14).
+# Android Friends (beta) works on Xbox, PlayStation and Switch as an alternative and carries the account warning.
 # Values: app_platform ios|android; console xbox|playstation|switch; method LAN|Friends|none;
 # supported yes|no|beta; status code-verified|documented|device-tested.
 
@@ -48,17 +48,21 @@
 
 - app_platform: ios
   console: switch
-  method: none
-  supported: "no"
-  min_minecraft: null
-  same_network: "Not applicable"
-  phone_can_close: "Not applicable"
-  prerequisites: []
+  method: LAN
+  supported: "yes"
+  min_minecraft: "1.26.70"
+  same_network: "Yes. The phone and the console must be on the same Wi-Fi, and iOS must allow the Local Network permission. No VPN on the phone."
+  phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
+  prerequisites:
+    - "Online multiplayer subscription: Nintendo Switch Online"
+    - "Server IP and port (usually 19132)"
+    - "Local Network permission for BedrockTogether on iOS"
+    - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
   account_warning: false
-  status: code-verified
+  status: owner-confirmed
   evidence:
-    - "iOS 26.70.2 (1), commit 9de5faa, AppView.swift (tabs: LAN, Servers, Info; no Friends tab)"
-    - "iOS commits dc73917 and 9983283 removed Friends and the Alternative tab"
+    - "Owner confirmation 2026-12-14: LAN works on Nintendo Switch (Play, Worlds), not device-tested by the site team"
+    - "iOS AppView.swift (LAN tab)"
   checked: 2026-12-14
 
 - app_platform: android
@@ -99,6 +103,24 @@
 
 - app_platform: android
   console: switch
+  method: LAN
+  supported: "yes"
+  min_minecraft: "1.26.70"
+  same_network: "Yes. The phone and the console must be on the same Wi-Fi."
+  phone_can_close: "Keep the app open and on screen until you are in the server; after that you can close it."
+  prerequisites:
+    - "Online multiplayer subscription: Nintendo Switch Online"
+    - "Server IP and port (usually 19132)"
+    - "Free app: a rewarded ad before it starts (Watch Ad and Run); Pro: Run"
+  account_warning: false
+  status: owner-confirmed
+  evidence:
+    - "Owner confirmation 2026-12-14: LAN works on Nintendo Switch (Play, Worlds), not device-tested by the site team"
+    - "Android strings.xml and how_to_use.xml (LAN tab, Worlds tab)"
+  checked: 2026-12-14
+
+- app_platform: android
+  console: switch
   method: Friends
   supported: "beta"
   min_minecraft: "1.26.70"
@@ -106,6 +128,7 @@
   phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
   prerequisites:
     - "Online multiplayer subscription: Nintendo Switch Online"
+    - "Use it as the alternative when LAN does not show the game"
     - "A separate Microsoft account with an Xbox gamertag (never your main account)"
     - "The broadcast gamertag must be a friend of the account you play on"
     - "Free app: a rewarded ad before the broadcast; Pro: none"
