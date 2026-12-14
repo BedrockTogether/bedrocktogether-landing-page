@@ -877,8 +877,10 @@ footer {
 		min-width: 0;
 	}
 
+	// Addresses must stay copyable as one piece: no mid-word breaks. The
+	// wrapper scrolls sideways on narrow screens instead.
 	code {
-		word-break: break-all;
+		white-space: nowrap;
 	}
 }
 

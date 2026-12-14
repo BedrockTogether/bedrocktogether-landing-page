@@ -208,6 +208,12 @@ else
     fail!("/guides/ table has no row for published server #{r['slug']}") unless row
   end
 end
+# HTML that markdown escaped into visible text (e.g. a <div> glued to a paragraph)
+html_files.each do |f|
+  hit = File.read(f)[/&lt;\/?(div|table|section|nav|aside|ul|ol|p|a)[\s&]/]
+  fail!("#{f.sub(site_dir, '')}: escaped HTML tag shown as text: #{hit}") if hit
+end
+
 # rendered compatibility tables: one cell per platform, no unmatched rows
 html_files.each do |f|
   File.read(f).scan(%r{<table class="compatTable">.*?</table>}m).each do |tbl|

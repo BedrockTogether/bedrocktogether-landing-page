@@ -20,7 +20,7 @@ if the join fails. For general help, see the console guides for
 [Nintendo Switch](/how-to-join-minecraft-server-nintendo-switch/), or
 [troubleshooting](/troubleshooting/).
 
-{%- assign guide_servers = site.data.servers | where: "published", true -%}
+{% assign guide_servers = site.data.servers | where: "published", true %}
 <div class="compatTableWrap guideTableWrap">
 <table class="compatTable guideTable">
 	<caption>Server guides: Bedrock address, port and consoles</caption>
