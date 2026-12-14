@@ -1,5 +1,5 @@
 .imageWrapper {					// Sets the background image in the header area
-	height: 714px;
+	height: 790px;				// tall enough for the hero's guide links and ads note
 	background: 
 		linear-gradient(
 		rgba($image-overlay-color, $image-overlay-transparency), 
@@ -284,12 +284,61 @@ nav > ul li a:active {
 
 .appName {
 	color: $app-title-color;
+	font-size: 3rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.heroTitle {
+	color: $app-title-color;
+	font-size: 4rem;
+	line-height: 1.2;
+	margin: 0 0 14px 0;
+}
+
+@media only screen and (max-width: 768px) {
+
+	.heroTitle {
+		font-size: 2.8rem;
+	}
+
+}
+
+.heroLinks,
+.heroNote {
+	width: 100%;
+	color: $app-description-color;
+	font-size: 1.7rem;
+	line-height: 1.5;
+	margin: 18px 0 0 0;
+
+	a:link,
+	a:visited {
+		color: #fff;
+		text-decoration: underline;
+	}
+}
+
+.heroNote {
+	font-size: 1.5rem;
+	opacity: 0.85;
+	margin-top: 8px;
+}
+
+@media only screen and (max-width: 992px) {
+
+	.heroLinks,
+	.heroNote {
+		text-align: center;
+	}
+
 }
 
 .appPrice {
 	color: $app-price-color;
 	font-weight: normal;
-	margin-top: 13px;
+	font-size: 2rem;
+	margin: 8px 0 0 0;
 }
 
 @media only screen and (max-width: 768px) {
@@ -769,7 +818,7 @@ footer {
 
 .guideCards {
 	display: grid;					// 3 across, so five cards land 3 + 2 rather than 4 + 1
-	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 	grid-gap: 20px;
 }
 
@@ -916,42 +965,83 @@ footer {
 	}
 }
 
-.endpointCard {
-	border: 1px solid #e6e6e6;
+// Join card (_includes/joincard.html): address, port and first action together.
+
+.visuallyHidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.markdown-body .joinCard,
+.joinCard {
+	border: 1px solid #d9d9d9;
 	border-radius: 12px;
-	padding: 20px 24px;
+	padding: 14px 14px;
 	margin: 0 0 24px 0;
+	background: #fafbfc;
 
-	dl {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		grid-gap: 12px 16px;
-		align-items: center;
-		margin: 0 0 12px 0;
+	.joinCardHeading {
+		font-size: 17px;
+		margin: 0 0 10px 0;
+		padding: 0;
+		border: 0;
 	}
 
-	dt {
-		font-weight: 600;
-	}
-
-	dd {
+	.joinValues {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 28px;
 		margin: 0;
+		padding: 0;
+	}
+
+	.joinValue {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+		min-width: 0;
+	}
+
+	.joinValue dt {
+		font-weight: 600;
+		font-size: 15px;
+		font-style: normal;
+		min-width: 3.6em;
+		margin: 0;
+		padding: 0;
+	}
+
+	.joinValue dd {
+		margin: 0;
+		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
+		min-width: 0;
 	}
 
-	code {
-		font-size: 18px;
+	.copyValue {
+		font-size: 17px;
+		padding: 4px 8px;
+		background: #fff;
+		border: 1px solid #e1e4e8;
+		overflow-wrap: anywhere;
 		user-select: all;
 		-webkit-user-select: all;
 	}
 
-	button {
+	.copyButton {
 		font: inherit;
-		font-size: 14px;
-		padding: 6px 12px;
+		font-size: 15px;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 0 14px;
 		border: 1px solid $accent-color;
 		border-radius: 8px;
 		background: #fff;
@@ -959,7 +1049,8 @@ footer {
 		cursor: pointer;
 	}
 
-	button:focus-visible {
+	.copyButton:focus-visible,
+	a:focus-visible {
 		outline: 3px solid $accent-color;
 		outline-offset: 2px;
 	}
@@ -967,14 +1058,136 @@ footer {
 	.copyStatus {
 		min-height: 1.4em;
 		font-size: 14px;
-		color: $feature-text-color;
+		color: #444;
+		margin: 6px 0 4px 0;
+	}
+
+	.joinPrimary {
+		margin: 0 0 10px 0;
+	}
+
+	.joinOpenButton {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 0 18px;
+		margin: 0 0 12px 0;
+		border-radius: 10px;
+		background: $accent-color;
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.joinPrimaryLabel {
+		font-size: 15px;
 		margin: 0 0 8px 0;
 	}
 
+	.joinStores {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+
+		img {
+			height: 48px;
+			width: auto;
+			display: block;
+		}
+	}
+
+	.joinInstalled {
+		font-size: 15px;
+		margin: 10px 0 0 0;
+
+		a {
+			display: inline-block;
+			padding: 10px 0;
+		}
+	}
+
 	.endpointSource {
-		font-size: 14px;
-		color: $feature-text-color;
+		font-size: 13px;
+		color: #555;
 		margin: 0;
+	}
+
+	.joinShare {
+		display: flex;
+		gap: 16px;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 12px;
+		padding-top: 12px;
+		border-top: 1px solid #e6e6e6;
+	}
+
+	.joinShareLabel {
+		font-weight: 600;
+		font-size: 14px;
+		margin: 0 0 4px 0;
+	}
+
+	.joinShareLink {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 10px;
+		font-size: 15px;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.joinShareHint {
+		font-size: 13px;
+		color: #555;
+		margin: 4px 0 0 0;
+	}
+
+	// The QR is for a desktop visitor moving to a phone. On a phone it would only
+	// push content down, and display:none keeps the lazy image from loading at all.
+	.joinQr {
+		display: none;
+		flex: 0 0 auto;
+		background: #fff;
+	}
+}
+
+@media only screen and (min-width: 900px) {
+
+	.markdown-body .joinCard .joinQr,
+	.joinCard .joinQr {
+		display: block;
+	}
+
+}
+
+.consoleJumpHeading {
+	font-size: 18px;
+	margin-bottom: 8px;
+}
+
+.joinPage {
+	.joinLead {
+		margin-bottom: 16px;
+	}
+
+	.joinSteps li {
+		margin-bottom: 6px;
+	}
+
+	.joinBack {
+		font-weight: 600;
+	}
+
+	.joinDisclaimer {
+		font-size: 14px;
+		color: #555;
 	}
 }
 
@@ -1000,4 +1213,265 @@ footer {
 
 .compatCell {
 	margin: 0 0 12px 0;
+}
+
+// Sub pages on phones: the header row and the article's top margin were sized for the
+// homepage hero and pushed every guide's first action below the fold.
+@media only screen and (max-width: 768px) {
+
+	.subPageContainer {
+		grid-template-rows: 84px auto auto auto auto auto;
+	}
+
+	.page {
+		margin-top: 4px;
+	}
+
+}
+
+// Homepage hero on phones: brand, benefit and the store badges in the first screen.
+@media only screen and (max-width: 768px) {
+
+	.appInfo {
+		padding-top: 16px;
+	}
+
+	.appName {
+		margin-top: 10px;
+	}
+
+	.appDescriptionContainer {
+		margin-top: 18px;
+		font-size: 1.9rem;
+	}
+
+	.heroTitle {
+		text-align: center;
+	}
+
+	.downloadButtonsContainer {
+		margin-top: 20px;
+		gap: 12px;
+	}
+
+	.appInfo .playStore,
+	.appInfo .appStore {
+		height: 56px;
+		width: auto;
+	}
+
+}
+
+@media only screen and (max-width: 992px) {
+
+	.imageWrapper {
+		height: 880px;
+	}
+
+}
+
+@media only screen and (max-width: 400px) {
+
+	.imageWrapper {
+		height: 930px;
+	}
+
+}
+
+// Owner kit (/for-server-owners/)
+
+.ownerSearch {
+	margin-bottom: 16px;
+
+	label {
+		display: block;
+		font-weight: 600;
+		margin-bottom: 6px;
+	}
+
+	input {
+		font: inherit;
+		font-size: 17px;
+		width: 100%;
+		max-width: 420px;
+		min-height: 44px;
+		padding: 0 12px;
+		border: 1px solid #bbb;
+		border-radius: 8px;
+	}
+}
+
+.ownerSearchStatus {
+	font-size: 14px;
+	color: #555;
+	min-height: 1.4em;
+}
+
+.markdown-body .ownerKit,
+.ownerKit {
+	border: 1px solid #d9d9d9;
+	border-radius: 12px;
+	padding: 16px;
+	margin: 0 0 24px 0;
+
+	&[hidden] {
+		display: none;
+	}
+
+	h3 {
+		margin-top: 0;
+	}
+
+	.ownerKitFacts {
+		font-size: 15px;
+	}
+
+	.ownerPreviewLabel {
+		font-weight: 600;
+		font-size: 14px;
+		margin: 0 0 6px 0;
+	}
+
+	.ownerPreview {
+		padding: 16px;
+		background: #f3f4f6;
+		border-radius: 8px;
+		margin-bottom: 12px;
+		overflow-wrap: anywhere;
+	}
+
+	.ownerButtonPreview {
+		display: inline-block;
+		padding: 12px 18px;
+		border-radius: 8px;
+		background: #1f8a3a;
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.ownerControls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 10px;
+		margin-bottom: 12px;
+
+		&[hidden] {
+			display: none;
+		}
+
+		label {
+			font-weight: 600;
+			font-size: 15px;
+		}
+
+		input {
+			font: inherit;
+			font-size: 16px;
+			min-height: 44px;
+			padding: 0 10px;
+			flex: 1 1 220px;
+			border: 1px solid #bbb;
+			border-radius: 8px;
+		}
+	}
+
+	.ownerReset,
+	.copyButton {
+		font: inherit;
+		font-size: 15px;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 0 14px;
+		border: 1px solid $accent-color;
+		border-radius: 8px;
+		background: #fff;
+		color: $accent-color;
+		cursor: pointer;
+	}
+
+	.ownerSnippets dt {
+		font-style: normal;
+		font-size: 15px;
+	}
+
+	.ownerSnippets dd {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 8px;
+		padding: 0;
+	}
+
+	.ownerSnippets input,
+	.ownerSnippets textarea {
+		font-family: SFMono-Regular, Consolas, Menlo, monospace;
+		font-size: 14px;
+		flex: 1 1 260px;
+		min-width: 0;
+		padding: 8px;
+		border: 1px solid #ccc;
+		border-radius: 6px;
+		background: #fafafa;
+	}
+
+	.ownerSnippets input {
+		min-height: 44px;
+	}
+
+	.ownerQr {
+		align-items: center;
+		font-size: 15px;
+	}
+
+	.copyStatus {
+		min-height: 1.4em;
+		font-size: 14px;
+		color: #444;
+		margin: 0;
+	}
+}
+
+.ownerFootnote {
+	font-size: 14px;
+	color: #555;
+}
+
+// Enlarged text / very narrow screens: badges and buttons shrink instead of
+// pushing the page sideways.
+.downloadButtonsContainer a,
+.joinStores a {
+	max-width: 100%;
+}
+
+.downloadButtonsContainer img,
+.joinStores img {
+	max-width: 100%;
+	height: auto;
+}
+
+.discordButton {
+	max-width: 100%;
+	white-space: normal;
+}
+
+.ownerKit .ownerSnippets input,
+.ownerKit .ownerSnippets textarea {
+	flex-basis: 160px;
+	width: 100%;
+}
+
+.ownerKit .ownerQr span {
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+
+.appName {
+	overflow-wrap: anywhere;
+}
+
+.ownerKit .ownerControls input {
+	flex-basis: 140px;
+	min-width: 0;
 }

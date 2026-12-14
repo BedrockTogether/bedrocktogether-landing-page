@@ -1,0 +1,66 @@
+{%- comment -%}
+  Join card: the address, the port and the first action, together, before the long steps.
+  Used by the server-guide layout and the /join/<slug>/ pages.
+
+    include.server        a record from site.data.servers (kind: server, published)
+    include.steps_anchor  id of the steps on this page ("Already installed? Follow the steps")
+    include.placement     "guide" or "join" (analytics placement and whether the open button shows)
+
+  Works without JavaScript: the values are plain selectable text, the store links and the
+  share link are ordinary links and the QR is a static image. assets/js/join.js adds the
+  copy buttons and, only where site.app_links allows it, the "Open in BedrockTogether" button.
+{%- endcomment -%}
+{%- assign s = include.server -%}
+{%- assign join_path = '/join/' | append: s.slug | append: '/' -%}
+{%- assign join_url = site.url | append: join_path -%}
+<section class="joinCard" aria-labelledby="join-card-heading" data-server="{{ s.slug }}" data-placement="{{ include.placement }}">
+    <h2 id="join-card-heading" class="joinCardHeading">{{ s.name }} Bedrock address</h2>
+    <dl class="joinValues">
+        <div class="joinValue">
+            <dt>Address</dt>
+            <dd>
+                <code id="server-address" class="copyValue">{{ s.bedrock_address }}</code>
+                <button type="button" class="copyButton" hidden data-copy-target="server-address" data-copy-label="Address" data-bt-event="copy_address">Copy<span class="visuallyHidden"> address</span></button>
+            </dd>
+        </div>
+        <div class="joinValue">
+            <dt>Port</dt>
+            <dd>
+                <code id="server-port" class="copyValue">{{ s.bedrock_port }}</code>
+                <button type="button" class="copyButton" hidden data-copy-target="server-port" data-copy-label="Port" data-bt-event="copy_port">Copy<span class="visuallyHidden"> port</span></button>
+            </dd>
+        </div>
+    </dl>
+    <p class="copyStatus" role="status" aria-live="polite" id="copy-status"></p>
+
+    <div class="joinPrimary">
+        {%- if s.join_link and include.placement == "guide" %}
+        {%- if site.app_links.ios %}
+        <a class="joinOpenButton" hidden data-open-platform="ios" data-bt-event="join_link_click" href="{{ join_path | relative_url }}">Open {{ s.name }} in BedrockTogether</a>
+        {%- endif %}
+        {%- if site.app_links.android %}
+        <a class="joinOpenButton" hidden data-open-platform="android" data-bt-event="join_link_click" href="{{ join_path | relative_url }}">Open {{ s.name }} in BedrockTogether</a>
+        {%- endif %}
+        {%- endif %}
+        <p class="joinPrimaryLabel"><strong>Get BedrockTogether</strong>, free on iPhone, iPad and Android:</p>
+        <div class="joinStores">
+            <a class="appStoreLink" data-primary-action data-bt-event="store_click" data-store="app_store" href="{{ site.appstore_link }}" rel="noopener"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="Download BedrockTogether on the App Store" width="141" height="48"></a>
+            <a class="playStoreLink" data-bt-event="store_click" data-store="google_play" href="{{ site.playstore_link }}" rel="noopener"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="Get BedrockTogether on Google Play" width="163" height="48"></a>
+        </div>
+        <p class="joinInstalled"><a href="#{{ include.steps_anchor }}" data-bt-event="steps_click">Already installed? Follow the steps</a></p>
+    </div>
+
+    <p class="endpointSource">Source: <a href="{{ s.source_url }}" rel="noopener">{% if s.source_label %}{{ s.source_label }}{% else %}{{ s.name }}'s own instructions{% endif %}</a>, checked {{ s.checked | date: "%-d %b %Y" }}.{% if s.port_note %} {{ s.port_note }}{% endif %}</p>
+
+    {%- if s.join_link %}
+    <div class="joinShare">
+        <div class="joinShareText">
+            <p class="joinShareLabel">Link for this server</p>
+            <p class="joinShareLink"><a id="join-link" href="{{ join_path | relative_url }}">{{ join_url | remove_first: 'https://' }}</a>
+                <button type="button" class="copyButton" hidden data-copy-text="{{ join_url }}" data-copy-label="Link" data-bt-event="copy_join_link">Copy link</button></p>
+            <p class="joinShareHint">Open it on your phone, or scan the code with the phone's camera.</p>
+        </div>
+        <img class="joinQr" src="{{ '/assets/qr/' | append: s.slug | append: '.svg' | relative_url }}" width="148" height="148" loading="lazy" decoding="async" alt="QR code for {{ join_url }}">
+    </div>
+    {%- endif %}
+</section>

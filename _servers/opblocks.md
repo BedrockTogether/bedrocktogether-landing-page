@@ -10,10 +10,9 @@ seo:
 
 # How to join OPBlocks on PS5, Xbox and Switch
 
-You can join OPBlocks from Minecraft Bedrock Edition on PlayStation, Xbox and Nintendo Switch by entering
-its Bedrock address and port in BedrockTogether on your phone, then joining the LAN game
-it creates. The same LAN method works on Nintendo Switch, in the Worlds tab. The
-address and port come from OPBlocks's own instructions.
+Yes, OPBlocks works on PlayStation, Xbox and Nintendo Switch. Put the address below into
+the free BedrockTogether app on a phone on the same Wi-Fi as your console, then join the
+LAN game under **Play → Worlds**.
 
 <!-- endpoint -->
 

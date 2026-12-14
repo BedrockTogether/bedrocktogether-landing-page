@@ -71,7 +71,9 @@ Still no game? Follow the console guide: [Xbox](/how-to-join-minecraft-server-xb
 <a id="sorry-we-couldnt-validate-your-login"></a>
 <a id="minecraft-keeps-locating-server"></a>
 
-At this point the app has done its job. The problem is between you and the server.
+Your console found the LAN game. If joining fails, check the address, port and game
+version, then work through the causes below. Seeing the game only shows that the console
+found it; the transfer to the server happens when you join.
 
 **First check:** the subscription. Without it Minecraft cannot join online servers. Xbox needs an Xbox Game Pass membership that includes online multiplayer, PlayStation needs PlayStation Plus, and Nintendo Switch needs Nintendo Switch Online.
 

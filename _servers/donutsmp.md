@@ -10,10 +10,9 @@ seo:
 
 # How to join DonutSMP on PS5, Xbox and Switch
 
-You can join DonutSMP from Minecraft Bedrock Edition on PlayStation, Xbox and Nintendo Switch by entering
-its address and port in BedrockTogether on your phone, then joining the LAN game it
-creates. The same LAN method works on Nintendo Switch, in the Worlds tab. The address
-comes from the DonutSMP website.
+Yes, DonutSMP works on PlayStation, Xbox and Nintendo Switch. Put the address below into
+the free BedrockTogether app on a phone on the same Wi-Fi as your console, then join the
+LAN game under **Play → Worlds**.
 
 <!-- endpoint -->
 
@@ -68,12 +67,10 @@ you sign in anywhere.
 
 ## The game is visible but the transfer fails {#transfer-fails}
 
-If the LAN game appears but you are not transferred, the app has done its part and the
-problem is between you and the server. Check that the address is `donutsmp.net` and the
-port is `19132`, that the server is online, and that your Minecraft is up to date. Then
-follow [the game is visible but the join fails](/troubleshooting/#join-fails). If the
-game does not appear at all, see [the LAN game does not
-appear](/troubleshooting/#lan-game-missing).
+Your console found the LAN game. If joining fails, check the address (`donutsmp.net`),
+the port (`19132`) and your Minecraft version, then follow [the game is visible but the
+join fails](/troubleshooting/#join-fails). If the game does not appear at all, see [the LAN
+game does not appear](/troubleshooting/#lan-game-missing).
 
 ## Account linking
 

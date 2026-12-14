@@ -4,8 +4,9 @@
 {%- comment -%}
   Server guide layout. Renders from site.data.servers, matched by page.server_slug.
   The page content is split at <!-- endpoint -->: the part before it (H1 and opening
-  answer) comes first, then the endpoint card and console jump links, then the rest.
-  A record with kind: host (no shared address) gets no endpoint card.
+  answer) comes first, then the join card (_includes/joincard.html: address, port, store
+  links, share link and QR), the subscription note and the console jump links, then the rest.
+  A record with kind: host (no shared address) gets no join card.
 {%- endcomment -%}
 {%- assign server = site.data.servers | where: "slug", page.server_slug | first -%}
 {%- assign guide_parts = content | split: "<!-- endpoint -->" -%}
@@ -41,65 +42,15 @@
 
                 {{ guide_parts[0] }}
 
-                <p class="beforeYouStart"><strong>Before you start:</strong> every console needs its online multiplayer subscription to join servers. Xbox: {{ site.data.subscriptions.xbox }}. PlayStation: {{ site.data.subscriptions.playstation }}. Nintendo Switch: {{ site.data.subscriptions.switch }}.</p>
-
                 {% if server.kind == "server" and server.bedrock_address %}
-                <section class="endpointCard" aria-labelledby="endpoint-heading">
-                    <h2 id="endpoint-heading">Bedrock server address</h2>
-                    <dl>
-                        <dt>Address</dt>
-                        <dd>
-                            <code id="server-address">{{ server.bedrock_address }}</code>
-                            <button type="button" hidden data-copy-target="server-address" data-copy-label="address">Copy address</button>
-                        </dd>
-                        <dt>Port</dt>
-                        <dd>
-                            <code id="server-port">{{ server.bedrock_port }}</code>
-                            <button type="button" hidden data-copy-target="server-port" data-copy-label="port">Copy port</button>
-                        </dd>
-                    </dl>
-                    <p class="copyStatus" aria-live="polite" id="copy-status"></p>
-                    <p class="endpointSource">Source: <a href="{{ server.source_url }}" rel="noopener">{% if server.source_label %}{{ server.source_label }}{% else %}{{ server.name }}'s own instructions{% endif %}</a>, checked {{ server.checked | date: "%-d %b %Y" }}.</p>
-                {%- if server.port_note %}
-                    <p class="endpointSource">{{ server.port_note }}</p>
-                {%- endif %}
-                </section>
-                <script>
-                (function () {
-                    var status = document.getElementById("copy-status");
-                    var buttons = document.querySelectorAll("button[data-copy-target]");
-                    function select(el) {
-                        var range = document.createRange();
-                        range.selectNodeContents(el);
-                        var sel = window.getSelection();
-                        sel.removeAllRanges();
-                        sel.addRange(range);
-                    }
-                    for (var i = 0; i < buttons.length; i++) {
-                        (function (button) {
-                            button.hidden = false;
-                            button.addEventListener("click", function () {
-                                var el = document.getElementById(button.getAttribute("data-copy-target"));
-                                var label = button.getAttribute("data-copy-label");
-                                select(el);
-                                if (navigator.clipboard && navigator.clipboard.writeText) {
-                                    navigator.clipboard.writeText(el.textContent).then(function () {
-                                        status.textContent = "Copied";
-                                    }, function () {
-                                        status.textContent = "Press and hold to copy";
-                                    });
-                                } else {
-                                    status.textContent = "Press and hold to copy";
-                                }
-                            });
-                        })(buttons[i]);
-                    }
-                })();
-                </script>
+                {% include joincard.html server=server steps_anchor="steps" placement="guide" %}
                 {% endif %}
 
+                <p class="beforeYouStart"><strong>Before you start:</strong> you need Minecraft 1.26.70 or newer, and every console needs its online multiplayer subscription to join servers. Xbox: {{ site.data.subscriptions.xbox }}. PlayStation: {{ site.data.subscriptions.playstation }}. Nintendo Switch: {{ site.data.subscriptions.switch }}.</p>
+
                 {% if server.consoles.size > 0 %}
-                <nav aria-label="Jump to your console">
+                <nav id="steps" class="consoleJumpNav" aria-labelledby="steps-heading">
+                    <h2 id="steps-heading" class="consoleJumpHeading">Steps for your console</h2>
                     <ul class="consoleJump">
                         {% for c in server.consoles %}
                         <li><a href="#{{ c }}">{% case c %}{% when "xbox" %}Xbox{% when "playstation" %}PlayStation{% when "switch" %}Nintendo Switch{% endcase %}</a></li>
@@ -129,6 +80,7 @@
         </div>
         {% include appstoreimages.html %}
     </div>
+    <script src="{{ '/assets/js/join.js' | relative_url }}" defer></script>
 </body>
 
 </html>
