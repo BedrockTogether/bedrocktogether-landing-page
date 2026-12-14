@@ -2,7 +2,7 @@
 layout: page
 title: BedrockTogether FAQ
 nav_title: FAQ
-nav_order: 5
+nav_order: 6
 include_in_header: true
 description: "Is BedrockTogether free? Is it safe? Does it work on Nintendo Switch? Do I need a PC? Answers to the questions we get asked most."
 seo:

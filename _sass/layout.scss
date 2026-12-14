@@ -871,6 +871,17 @@ footer {
 	}
 }
 
+.guideTable {
+	th,
+	td {
+		min-width: 0;
+	}
+
+	code {
+		word-break: break-all;
+	}
+}
+
 .compatNote {
 	color: $feature-text-color;
 	margin-top: 0;

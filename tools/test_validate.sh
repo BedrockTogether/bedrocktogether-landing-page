@@ -85,4 +85,9 @@ cp -R "$SITE" "$TMP/frag"
 sed -i.bak 's#</body>#<a href="/troubleshooting/\#nope">x</a></body>#' "$TMP/frag/faq/index.html"
 expect_fail "broken #fragment" "$TMP/frag"
 
+# published server missing from the /guides/ table
+cp -R "$SITE" "$TMP/norow"
+sed -i.bak 's#>OPBlocks</a></th>#>Renamed</a></th>#' "$TMP/norow/guides/index.html"
+expect_fail "published server missing from /guides/ table" "$TMP/norow"
+
 if [ "$fails" -eq 0 ]; then echo "all negative tests passed"; else echo "$fails test(s) failed"; exit 1; fi

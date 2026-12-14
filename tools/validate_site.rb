@@ -196,6 +196,18 @@ id_cache = {}
 ids_for = lambda do |f|
   id_cache[f] ||= File.read(f).scan(/\b(?:id|name)="([^"]+)"/).flatten.to_set
 end
+# every published server record is a row in the built /guides/ table
+published_records = records.select { |r| r.is_a?(Hash) && r["published"] == true }
+guides_html = file_for(site_dir, "/guides/")
+if guides_html.nil?
+  fail!("built /guides/index.html is missing")
+else
+  gh = File.read(guides_html)
+  published_records.each do |r|
+    row = gh.scan(%r{<tr>\s*<th scope="row">(.*?)</th>}m).flatten.find { |c| c.include?(">#{r['name']}</a>") }
+    fail!("/guides/ table has no row for published server #{r['slug']}") unless row
+  end
+end
 # rendered compatibility tables: one cell per platform, no unmatched rows
 html_files.each do |f|
   File.read(f).scan(%r{<table class="compatTable">.*?</table>}m).each do |tbl|

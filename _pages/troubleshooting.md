@@ -2,7 +2,7 @@
 layout: page
 title: BedrockTogether Troubleshooting
 nav_title: Troubleshooting
-nav_order: 4
+nav_order: 5
 include_in_header: true
 description: "Server not showing up in Minecraft? Kicked out on join? Fixes for the most common BedrockTogether problems on Xbox, PlayStation and Nintendo Switch."
 seo:
