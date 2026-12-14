@@ -1,0 +1,49 @@
+{%- comment -%}
+  Compatibility table from _data/compatibility.yml.
+  Usage: {% include compatibility.html %}  or  {% include compatibility.html console="switch" %}
+{%- endcomment -%}
+{%- assign compat_consoles = "xbox,playstation,switch" | split: "," -%}
+{%- if include.console -%}{%- assign compat_consoles = include.console | split: "," -%}{%- endif -%}
+{%- assign compat_latest = site.data.compatibility | map: "checked" | sort | last -%}
+<div class="compatTableWrap">
+<table class="compatTable">
+	<caption>Which phone and console combinations work with BedrockTogether</caption>
+	<thead>
+		<tr>
+			<th scope="col">Console</th>
+			<th scope="col">iPhone and iPad</th>
+			<th scope="col">Android (free and Pro)</th>
+		</tr>
+	</thead>
+	<tbody>
+	{%- for c in compat_consoles -%}
+		<tr>
+			<th scope="row">{% case c %}{% when "xbox" %}Xbox{% when "playstation" %}PlayStation (PS4, PS5){% when "switch" %}Nintendo Switch{% endcase %}</th>
+			{%- for p in "ios,android" | split: "," -%}
+				{%- assign rec = site.data.compatibility | where: "app_platform", p | where: "console", c | first -%}
+				<td>
+				{%- if rec -%}
+					{%- case rec.supported -%}
+						{%- when "yes" -%}<strong>{{ rec.method }}: supported</strong>
+						{%- when "beta" -%}<strong>{{ rec.method }}: beta</strong>
+						{%- else -%}<strong>Not supported</strong>
+					{%- endcase -%}
+					{%- if rec.method == "LAN" -%}<br>Found under Play, Worlds (LAN Games).{%- endif -%}
+					{%- if rec.min_minecraft -%}<br>Minecraft {{ rec.min_minecraft }} or newer.{%- endif -%}
+					{%- if rec.supported != "no" -%}
+					<br>Same Wi-Fi: {{ rec.same_network }}
+					<br>Keep the app open: {{ rec.phone_can_close }}
+					{%- endif -%}
+					{%- if rec.account_warning -%}<br><strong>Use a separate Microsoft account: the account you sign in with could be banned.</strong>{%- endif -%}
+					<br><small>Status: {{ rec.status }}, checked {{ rec.checked | date: "%-d %B %Y" }}.</small>
+				{%- else -%}
+					Not listed
+				{%- endif -%}
+				</td>
+			{%- endfor -%}
+		</tr>
+	{%- endfor -%}
+	</tbody>
+</table>
+</div>
+<p class="compatNote"><small>Checked against app code on {{ compat_latest | date: "%-d %B %Y" }}; not yet tested on every console.</small></p>

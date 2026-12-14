@@ -6,9 +6,9 @@ page_title                                : BedrockTogether                     
 # App Store auto-populate plugin, so these are set manually.
 # ---------------------------------------------------------------------------
 title                                     : BedrockTogether
-tagline                                   : "Servers on Xbox, PlayStation & Switch"
+tagline                                   : "Join Bedrock servers from your console"
 url                                       : "https://bedrocktogether.net"
-description                               : "BedrockTogether makes any Minecraft Bedrock Edition server appear as a LAN game on Xbox, PlayStation & Nintendo Switch. Join your favourite server in seconds — no PC required."
+description                               : "Join any Minecraft Bedrock server from Xbox, PlayStation and Nintendo Switch. LAN on Xbox and PlayStation, Friends on Switch (Android). No PC needed."
 author                                    : BedrockTogether Team
 logo                                      : /assets/appicon.png
 image                                     : /assets/headerimage.png
@@ -133,11 +133,16 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - tools
+  - .github
 
 collections:
   pages:
     output: true
     permalink: /:path/
+  servers:
+    output: true
+    permalink: /servers/:name/
 
 # Markdown rendering
 markdown: kramdown
