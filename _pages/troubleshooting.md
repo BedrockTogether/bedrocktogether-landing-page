@@ -41,8 +41,8 @@ listed in Minecraft under **Play**, then the **Worlds** tab, as a LAN game.
   for the network both devices use. This is on by default on a lot of hotel, dorm and
   campus Wi-Fi, and you usually cannot change it there. On Android you can try the
   [Friends method](/how-to-join-minecraft-server-nintendo-switch/) instead, which does
-  not rely on the local network. It is beta and its Xbox and PlayStation use is not yet
-  verified.
+  not rely on the local network. It is beta and works on Xbox and PlayStation too
+  (owner-confirmed, not device-tested by us), but it carries an account-ban warning.
 * **Keep the app open and on screen.** The app stops the LAN world as soon as it leaves
   the screen. If you locked your phone or switched to another app, the LAN world
   disappears. Keep BedrockTogether open and the screen awake until you are in the

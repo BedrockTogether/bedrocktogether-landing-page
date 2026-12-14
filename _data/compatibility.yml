@@ -1,9 +1,10 @@
 # Shared compatibility source of truth (rendered by _includes/compatibility.html).
 # Facts come from a code review of the production branches on 2026-12-14.
-# NOTHING here is device-tested: status is "code-verified" or "documented", never "device-tested".
+# NOTHING here is device-tested by us: status is "code-verified" or "owner-confirmed", never "device-tested".
+# owner-confirmed = confirmed by the BedrockTogether owner on 2026-12-14, not tested by the site team.
 # Android covers the free app and BedrockTogether Pro (identical for these methods).
-# Not listed on purpose: Android Friends on Xbox/PlayStation. The code path is console-agnostic
-# but unclear/undocumented for those consoles, so no support claim is made.
+# Android Friends (beta) works on Xbox, PlayStation and Switch per the owner (owner-confirmed).
+# LAN stays the primary method on Xbox and PlayStation; Friends is the alternative and carries the account warning.
 # Values: app_platform ios|android; console xbox|playstation|switch; method LAN|Friends|none;
 # supported yes|no|beta; status code-verified|documented|device-tested.
 
@@ -105,9 +106,52 @@
     - "Free app: a rewarded ad before the broadcast; Pro: none"
     - "Friends is a beta and can be switched off remotely"
   account_warning: true
-  status: code-verified
+  status: owner-confirmed
   evidence:
+    - "Owner confirmation 2026-12-14 (not device-tested by us)"
     - "Android 1.26.70.2 (code 174), XboxBroadcastController.kt"
     - "Android bottom_navigation_menu.xml and MainActivity.kt (Friends tab with BETA badge, Remote Config switch_friends_enabled, default on)"
     - "Android strings.xml (account warning text)"
+  checked: 2026-12-14
+
+- app_platform: android
+  console: xbox
+  method: Friends
+  supported: beta
+  min_minecraft: "1.26.70"
+  same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
+  phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
+  prerequisites:
+    - "Use it as the alternative when LAN does not show the game"
+    - "A separate Microsoft account with an Xbox gamertag (never your main account)"
+    - "The broadcast gamertag must be a friend of the account you play on"
+    - "Free app: a rewarded ad before the broadcast; Pro: none"
+    - "Friends is a beta and can be switched off remotely"
+  account_warning: true
+  status: owner-confirmed
+  evidence:
+    - "Owner confirmation 2026-12-14 (not device-tested by us)"
+    - "Android 1.26.70.2 (code 174), XboxBroadcastController.kt"
+    - "Android strings.xml (account warning text; Friends intro: use this if LAN does not work for you)"
+  checked: 2026-12-14
+
+- app_platform: android
+  console: playstation
+  method: Friends
+  supported: beta
+  min_minecraft: "1.26.70"
+  same_network: "The phone needs internet. It does not need to be on the console's network, because the broadcast goes over Xbox Live. Not yet device-tested."
+  phone_can_close: "Keep the app open and on screen until you are in the server. Closing it afterwards is expected to work but is not yet device-tested."
+  prerequisites:
+    - "Use it as the alternative when LAN does not show the game"
+    - "A separate Microsoft account with an Xbox gamertag (never your main account)"
+    - "The broadcast gamertag must be a friend of the account you play on"
+    - "Free app: a rewarded ad before the broadcast; Pro: none"
+    - "Friends is a beta and can be switched off remotely"
+  account_warning: true
+  status: owner-confirmed
+  evidence:
+    - "Owner confirmation 2026-12-14 (not device-tested by us)"
+    - "Android 1.26.70.2 (code 174), XboxBroadcastController.kt"
+    - "Android strings.xml (account warning text; Friends intro: use this if LAN does not work for you)"
   checked: 2026-12-14

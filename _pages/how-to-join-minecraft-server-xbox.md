@@ -65,6 +65,8 @@ broadcast method (Android only).
 **Can my friends join too?** Each player runs BedrockTogether on their own phone and
 joins the same server address.
 
+**LAN not showing up?** On Android the beta [Friends method](/how-to-join-minecraft-server-nintendo-switch/) is an alternative (owner-confirmed, not device-tested by us). It needs a separate Microsoft account because the account you sign in with could be banned. Read the warning first.
+
 **Joining a specific server?** See the [server guides](/guides/), for example
 [OPBlocks](/servers/opblocks/) or [Aternos](/guides/aternos/). After a Minecraft update,
 see [troubleshooting](/troubleshooting/#after-minecraft-update).

@@ -1,7 +1,7 @@
 ---
 layout: server-guide
-title: "Join an Aternos Server on PS5 and Xbox"
-description: "How to join an Aternos Bedrock server from PS5 or Xbox with BedrockTogether: find the address and port, check it is online, and how a friend joins."
+title: "Join an Aternos Server on PS5, Xbox and Switch"
+description: "How to join an Aternos Bedrock server from PS5, Xbox or Switch with BedrockTogether: find the address and port, check it is online, and how a friend joins."
 permalink: /guides/aternos/
 server_slug: aternos
 nav_hidden: true
@@ -9,12 +9,13 @@ seo:
   type: Article
 ---
 
-# How to join an Aternos server on PS5 and Xbox
+# How to join an Aternos server on PS5, Xbox and Switch
 
 Every Aternos server has its own address and port, so there is no shared address to copy
 here. The owner finds them on their Aternos **Server** page, and a friend uses the same
-values in BedrockTogether to join from PlayStation or Xbox. According to Aternos, this
-console method works on PlayStation and Xbox only; Nintendo Switch is not supported.
+values in BedrockTogether to join from PlayStation, Xbox or Switch. Aternos's own console
+article describes its LAN instructions for PlayStation and Xbox. Switch uses
+BedrockTogether's separate Friends method, described below.
 
 <!-- endpoint -->
 
@@ -42,6 +43,10 @@ console method works on PlayStation and Xbox only; Nintendo Switch is not suppor
 visible but the join fails](/troubleshooting/#join-fails). Full steps: [PlayStation
 guide](/how-to-join-minecraft-server-playstation/).
 
+
+**LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
+Switch section below for the full warning.
+
 ## Xbox {#xbox}
 
 1. Put your phone and your Xbox on the same Wi-Fi network.
@@ -55,13 +60,22 @@ guide](/how-to-join-minecraft-server-playstation/).
 does not appear](/troubleshooting/#lan-game-missing). Full steps: [Xbox
 guide](/how-to-join-minecraft-server-xbox/).
 
+
+**LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
+Switch section below for the full warning.
+
 ## Nintendo Switch {#switch}
 
-Aternos itself says its console method does not cover Nintendo Switch. BedrockTogether's
-only route for Switch is the **Friends** method (beta), which is **Android only** and needs
-a separate Microsoft account. **Read the account warning in the [Switch
-guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start) before
-you sign in anywhere.** We have not yet tested it with Aternos.
+**Warning: the Switch route uses a separate Microsoft account, because the account you
+sign in with could be banned. Never use your main account.** Read the [full warning in the
+Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start)
+before you sign in anywhere.
+
+Switch cannot see LAN games, so use the **Friends** method (beta) in the **Android** app:
+open the **Friends** tab, enter the address and port, tap "Sign in and Broadcast", then on
+your Switch open Minecraft, **Play**, **Friends** tab and join. It is not available on
+iPhone or iPad. The [Switch guide](/how-to-join-minecraft-server-nintendo-switch/) has the
+steps. Aternos's own console article covers its LAN instructions for PlayStation and Xbox; the Friends method is a separate BedrockTogether route.
 
 ## How a friend joins
 

@@ -20,22 +20,25 @@
 		<tr>
 			<th scope="row">{% case c %}{% when "xbox" %}Xbox{% when "playstation" %}PlayStation (PS4, PS5){% when "switch" %}Nintendo Switch{% endcase %}</th>
 			{%- for p in "ios,android" | split: "," -%}
-				{%- assign rec = site.data.compatibility | where: "app_platform", p | where: "console", c | first -%}
+				{%- assign recs = site.data.compatibility | where: "app_platform", p | where: "console", c -%}
 				<td>
-				{%- if rec -%}
-					{%- case rec.supported -%}
+				{%- if recs.size > 0 -%}
+{%- for rec in recs -%}
+<p class="compatCell">					{%- case rec.supported -%}
 						{%- when "yes" -%}<strong>{{ rec.method }}: supported</strong>
 						{%- when "beta" -%}<strong>{{ rec.method }}: beta</strong>
 						{%- else -%}<strong>Not supported</strong>
 					{%- endcase -%}
 					{%- if rec.method == "LAN" -%}<br>Found under Play, Worlds (LAN Games).{%- endif -%}
+					{%- if rec.method == "Friends" -%}<br>Found under Play, Friends tab.{%- endif -%}
 					{%- if rec.min_minecraft -%}<br>Minecraft {{ rec.min_minecraft }} or newer.{%- endif -%}
 					{%- if rec.supported != "no" -%}
 					<br>Same Wi-Fi: {{ rec.same_network }}
 					<br>Keep the app open: {{ rec.phone_can_close }}
 					{%- endif -%}
 					{%- if rec.account_warning -%}<br><strong>Use a separate Microsoft account: the account you sign in with could be banned.</strong>{%- endif -%}
-					<br><small>Status: {{ rec.status }}, checked {{ rec.checked | date: "%-d %B %Y" }}.</small>
+					<br><small>Status: {{ rec.status }}, checked {{ rec.checked | date: "%-d %B %Y" }}.</small></p>
+{%- endfor -%}
 				{%- else -%}
 					Not listed
 				{%- endif -%}

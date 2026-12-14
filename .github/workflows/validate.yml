@@ -1,0 +1,21 @@
+name: Validate site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build (github-pages gem, same as GitHub Pages)
+        run: bundle exec jekyll build -d "$RUNNER_TEMP/site"
+      - name: Validate data and built site
+        run: ruby tools/validate_site.rb "$RUNNER_TEMP/site"
+      - name: Negative tests
+        run: tools/test_validate.sh "$RUNNER_TEMP/site"

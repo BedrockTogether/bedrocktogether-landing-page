@@ -1,19 +1,19 @@
 ---
 layout: server-guide
-title: "Join DonutSMP on PS5 and Xbox (Bedrock)"
-description: "How to join DonutSMP on PS5 and Xbox with Minecraft Bedrock: address and port, LAN steps with BedrockTogether, and what to do if the transfer fails."
+title: "Join DonutSMP on PS5, Xbox and Switch"
+description: "How to join DonutSMP on PS5, Xbox and Switch with Minecraft Bedrock: address and port, BedrockTogether steps, and what to do if the transfer fails."
 server_slug: donutsmp
 published: true
 seo:
   type: Article
 ---
 
-# How to join DonutSMP on PS5 and Xbox
+# How to join DonutSMP on PS5, Xbox and Switch
 
 You can join DonutSMP from Minecraft Bedrock Edition on PlayStation and Xbox by entering
 its address and port in BedrockTogether on your phone, then joining the LAN game it
-creates. The address comes from the DonutSMP website. This guide has not been tested on
-a console with this server.
+creates. On Nintendo Switch, use the Android Friends method described below. The address
+comes from the DonutSMP website.
 
 <!-- endpoint -->
 
@@ -30,6 +30,10 @@ a console with this server.
 **Expected result:** you are transferred to DonutSMP. After you are in, you can close the
 app. Full steps: [PlayStation guide](/how-to-join-minecraft-server-playstation/).
 
+
+**LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
+Switch section below for the full warning.
+
 ## Xbox {#xbox}
 
 1. **Put your phone and your Xbox on the same Wi-Fi network.**
@@ -42,12 +46,22 @@ app. Full steps: [PlayStation guide](/how-to-join-minecraft-server-playstation/)
 **Expected result:** you are transferred to DonutSMP. After you are in, you can close the
 app. Full steps: [Xbox guide](/how-to-join-minecraft-server-xbox/).
 
+
+**LAN not showing?** On Android you can use the beta Friends method instead. It needs a separate Microsoft account because the account you sign in with could be banned; see the
+Switch section below for the full warning.
+
 ## Nintendo Switch {#switch}
 
-Switch cannot see LAN games. The only BedrockTogether route is the **Friends** method
-(beta), which is **Android only** and needs a separate Microsoft account. **Read the
-account warning in the [Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start)
-before you sign in anywhere.** We have not yet tested the Friends method with DonutSMP.
+**Warning: the Switch route uses a separate Microsoft account, because the account you
+sign in with could be banned. Never use your main account.** Read the [full warning in the
+Switch guide](/how-to-join-minecraft-server-nintendo-switch/#read-this-before-you-start)
+before you sign in anywhere.
+
+Switch cannot see LAN games, so use the **Friends** method (beta) in the **Android** app:
+open the **Friends** tab, enter the address and port, tap "Sign in and Broadcast", then on
+your Switch open Minecraft, **Play**, **Friends** tab and join. It is not available on
+iPhone or iPad. The [Switch guide](/how-to-join-minecraft-server-nintendo-switch/) has the
+steps.
 
 ## The game is visible but the transfer fails {#transfer-fails}
 
