@@ -70,6 +70,11 @@ records.each_with_index do |r, i|
     fail!("#{tag}: unknown console #{c.inspect}") unless CONSOLES.include?(c)
   end
   fail!("#{tag}: consoles must be a list") unless r["consoles"].nil? || r["consoles"].is_a?(Array)
+  fail!("#{tag}: join_link must be true or false") unless [nil, true, false].include?(r["join_link"])
+  if r["join_link"] == true && !(r["published"] == true && r["kind"] == "server")
+    fail!("#{tag}: join_link needs a published kind: server record (a host has no shared address)")
+  end
+  fail!("#{tag}: modes must be a list of strings") unless r["modes"].nil? || (r["modes"].is_a?(Array) && r["modes"].all? { |m| m.is_a?(String) && !m.empty? })
   next unless r["published"] == true
 
   %w[slug name kind summary operator_url source_url source_quote checked consoles].each do |f|
@@ -210,7 +215,8 @@ else
 end
 # HTML that markdown escaped into visible text (e.g. a <div> glued to a paragraph)
 html_files.each do |f|
-  hit = File.read(f)[/&lt;\/?(div|table|section|nav|aside|ul|ol|p|a)[\s&]/]
+  # textarea contents are shown as source on purpose (the owner kit's HTML snippet)
+  hit = File.read(f).gsub(%r{<textarea\b.*?</textarea>}m, "")[/&lt;\/?(div|table|section|nav|aside|ul|ol|p|a)[\s&]/]
   fail!("#{f.sub(site_dir, '')}: escaped HTML tag shown as text: #{hit}") if hit
 end
 
@@ -245,6 +251,72 @@ html_files.each do |f|
     next if frag.nil? || frag.empty?
     next unless target.end_with?(".html")
     fail!("#{rel_page}: link #{href} points to a missing #fragment") unless ids_for.call(target).include?(URI.decode_www_form_component(frag))
+  end
+end
+
+# ------------------------------------------------------------- share links (/join/)
+joinable = records.select { |r| r.is_a?(Hash) && r["published"] == true && r["kind"] == "server" && r["join_link"] == true }
+join_slugs = joinable.map { |r| r["slug"] }.to_set
+join_pages = {}
+Dir.glob(File.join(repo, "_join", "*.md")).sort.each do |f|
+  fm = File.read(f)[/\A---\s*\n(.*?)\n---/m, 1]
+  fm = fm && (YAML.safe_load(fm, permitted_classes: [Date, Time]) rescue nil)
+  slug = fm.is_a?(Hash) ? fm["join_slug"] : nil
+  fail!("#{f}: join_slug #{slug.inspect} is not a record with join_link: true") unless join_slugs.include?(slug)
+  fail!("#{f}: file name must be <join_slug>.md") unless File.basename(f, ".md") == slug
+  fail!("#{f}: a join page must set noindex: true and sitemap: false") unless fm.is_a?(Hash) && fm["noindex"] == true && fm["sitemap"] == false
+  join_pages[slug] = f
+end
+joinable.each do |r|
+  slug = r["slug"]
+  url = "#{SITE_URL}/join/#{slug}/"
+  fail!("join_link record #{slug}: no _join/#{slug}.md") unless join_pages.key?(slug)
+  svg = File.join(repo, "assets", "qr", "#{slug}.svg")
+  if !File.exist?(svg) then fail!("join_link record #{slug}: assets/qr/#{slug}.svg missing (ruby tools/make_qr.rb)")
+  elsif File.read(svg)[/data-url="([^"]*)"/, 1] != url then fail!("assets/qr/#{slug}.svg does not encode #{url} (ruby tools/make_qr.rb)")
+  end
+  fail!("join_link record #{slug}: assets/qr/#{slug}.png missing") unless File.exist?(File.join(repo, "assets", "qr", "#{slug}.png"))
+  built = file_for(site_dir, "/join/#{slug}/")
+  if built.nil?
+    fail!("built /join/#{slug}/ is missing")
+  else
+    h = File.read(built)
+    fail!("/join/#{slug}/ is not noindex") unless h.include?('<meta name="robots" content="noindex">')
+    fail!("/join/#{slug}/ does not link to its guide") unless h.include?(%(href="/servers/#{slug}/"))
+    fail!("/join/#{slug}/ does not show the record's address") unless h.include?(">#{r['bedrock_address']}</code>")
+  end
+end
+Dir.glob(File.join(site_dir, "join", "*")).each do |d|
+  slug = File.basename(d)
+  fail!("built /join/#{slug}/ has no join_link record (withdrawn links must not be built)") unless join_slugs.include?(slug)
+end
+sitemap_urls.each { |u| fail!("share link in sitemap: #{u}") if u.include?("/join/") }
+# registry for the apps: exactly the joinable records, with their values
+api = File.join(site_dir, "api", "servers.json")
+if !File.exist?(api)
+  fail!("built /api/servers.json is missing")
+else
+  begin
+    require "json"
+    j = JSON.parse(File.read(api))
+    got = Array(j["servers"]).map { |x| [x["slug"], x["name"], x["address"], x["port"]] }.sort
+    want = joinable.map { |r| [r["slug"], r["name"], r["bedrock_address"], r["bedrock_port"]] }.sort
+    fail!("/api/servers.json does not match the join_link records: #{got.inspect} vs #{want.inspect}") unless got == want
+    fail!("/api/servers.json version must be 1") unless j["version"] == 1
+  rescue JSON::ParserError => e
+    fail!("/api/servers.json is not valid JSON: #{e.message}")
+  end
+end
+aasa = File.join(site_dir, ".well-known", "apple-app-site-association")
+if !File.exist?(aasa)
+  fail!("built /.well-known/apple-app-site-association is missing")
+else
+  begin
+    a = JSON.parse(File.read(aasa))
+    comps = a.dig("applinks", "details").to_a.flat_map { |d| d["components"].to_a.map { |c| c["/"] } }
+    fail!("apple-app-site-association must only claim /join/ paths: #{comps.inspect}") if comps.empty? || comps.any? { |c| !c.to_s.start_with?("/join/") }
+  rescue JSON::ParserError => e
+    fail!("apple-app-site-association is not valid JSON: #{e.message}")
   end
 end
 

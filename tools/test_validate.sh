@@ -90,4 +90,27 @@ cp -R "$SITE" "$TMP/norow"
 sed -i.bak 's#>OPBlocks</a></th>#>Renamed</a></th>#' "$TMP/norow/guides/index.html"
 expect_fail "published server missing from /guides/ table" "$TMP/norow"
 
+# share links: a host cannot have one
+awk '/slug: aternos/{print; print "  join_link: true"; next}1' "$REPO/_data/servers.yml" > "$TMP/hostjoin.yml"
+expect_fail "join_link on a host record" "$SITE" --data "$TMP/hostjoin.yml"
+
+# withdrawn link still built (record no longer has join_link)
+awk '/slug: donutsmp/{d=1} d&&/join_link: true/{d=0; next}1' "$REPO/_data/servers.yml" > "$TMP/withdrawn.yml"
+expect_fail "withdrawn share link still built" "$SITE" --data "$TMP/withdrawn.yml"
+
+# share link in the sitemap
+cp -R "$SITE" "$TMP/joinmap"
+sed -i.bak 's#</urlset>#<url><loc>https://bedrocktogether.net/join/donutsmp/</loc></url></urlset>#' "$TMP/joinmap/sitemap.xml"
+expect_fail "share link in sitemap" "$TMP/joinmap"
+
+# app registry disagrees with the data
+cp -R "$SITE" "$TMP/api"
+sed -i.bak 's/"port": 19132/"port": 19133/' "$TMP/api/api/servers.json"
+expect_fail "api/servers.json port drift" "$TMP/api"
+
+# join page lost noindex
+cp -R "$SITE" "$TMP/index"
+sed -i.bak 's#<meta name="robots" content="noindex">##' "$TMP/index/join/opblocks/index.html"
+expect_fail "join page without noindex" "$TMP/index"
+
 if [ "$fails" -eq 0 ]; then echo "all negative tests passed"; else echo "$fails test(s) failed"; exit 1; fi
