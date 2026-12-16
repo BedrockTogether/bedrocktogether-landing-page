@@ -2,8 +2,9 @@
  *
  * - Copy buttons: [data-copy-target] copies an element's text, [data-copy-text] a fixed
  *   string. On failure the text is selected and the status says how to copy it by hand.
- * - Open in app: [data-open-platform] buttons stay hidden unless the visitor is on that
- *   platform. They are only rendered at all when _config.yml app_links enables it.
+ * - Open in app: [data-open-platform] buttons (ios, android or mobile) stay hidden unless the
+ *   visitor is on that platform. They are only rendered when _config.yml app_scheme or
+ *   app_links enables them.
  * - Measurement: every [data-bt-event] click dispatches a "bt-track" CustomEvent on window
  *   with { event, server, placement, store }. Nothing listens yet: no analytics provider is
  *   loaded on the site, and adding one is a separate decision. Only public slugs travel.
@@ -79,7 +80,8 @@
     var p = platform();
     var openButtons = document.querySelectorAll("[data-open-platform]");
     for (var i = 0; i < openButtons.length; i++) {
-        if (openButtons[i].getAttribute("data-open-platform") === p) openButtons[i].hidden = false;
+        var want = openButtons[i].getAttribute("data-open-platform");
+        if (want === p || (want === "mobile" && p !== "other")) openButtons[i].hidden = false;
     }
 
     var buttons = document.querySelectorAll("button[data-copy-target], button[data-copy-text]");

@@ -85,3 +85,6 @@ you sign in anywhere.
 The owner shares the server address and port with the friend. The friend follows the
 PlayStation, Xbox or Switch steps above on their own console and phone. Everyone needs the server
 to be online first.
+
+To share it as one link, enter your address and port in the [link maker](/connect/). The link
+opens a page with the address, port, copy buttons and steps.

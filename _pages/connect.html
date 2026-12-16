@@ -1,0 +1,102 @@
+---
+layout: page
+title: "Join a Minecraft Server from Your Console"
+description: "Open a Minecraft Bedrock server shared with you on Xbox, PlayStation or Switch: copy the address and port, get BedrockTogether, and follow the steps."
+permalink: /connect/
+noindex: true
+sitemap: false
+nav_hidden: true
+---
+{%- comment -%}
+  /connect/#<host>:<port> — a link anyone can make for any Bedrock server.
+  The address lives in the fragment, which browsers never send to a server, so it stays out
+  of hosting logs and analytics. Nothing here is reviewed: the page says so, and the app shows
+  "Unverified server" before filling anything in. Reviewed servers use /join/<slug>/ instead.
+  Rendered by assets/js/connect.js; without JavaScript the page explains how to join by hand.
+{%- endcomment -%}
+
+<h1 id="connect-title">Join a Minecraft server from your console</h1>
+
+<noscript>
+<p class="answerBlock">This page reads the server address from the link and needs JavaScript to show it. Ask the person who sent the link for the address and port, then follow the <a href="/guides/">console steps</a>.</p>
+</noscript>
+
+<section id="connect-server" class="joinCard" hidden data-server="connect" data-placement="connect" aria-labelledby="connect-card-heading">
+    <h2 id="connect-card-heading" class="joinCardHeading">Server shared with you</h2>
+    <dl class="joinValues">
+        <div class="joinValue">
+            <dt>Address</dt>
+            <dd>
+                <code id="server-address" class="copyValue"></code>
+                <button type="button" class="copyButton" hidden data-copy-target="server-address" data-copy-label="Address" data-bt-event="copy_address">Copy<span class="visuallyHidden"> address</span></button>
+            </dd>
+        </div>
+        <div class="joinValue">
+            <dt>Port</dt>
+            <dd>
+                <code id="server-port" class="copyValue"></code>
+                <button type="button" class="copyButton" hidden data-copy-target="server-port" data-copy-label="Port" data-bt-event="copy_port">Copy<span class="visuallyHidden"> port</span></button>
+            </dd>
+        </div>
+    </dl>
+    <p class="copyStatus" role="status" aria-live="polite" id="copy-status"></p>
+    <p class="connectWarning"><strong>Not checked by BedrockTogether.</strong> Anyone can make a link like this. Only join if you trust the person who sent it.</p>
+
+    <div class="joinPrimary">
+        {%- if site.app_scheme %}
+        <a id="connect-open" class="joinOpenButton" hidden data-open-scheme data-bt-event="scheme_open_click" href="#">Open in BedrockTogether</a>
+        {%- endif %}
+        <p class="joinPrimaryLabel"><strong>Get BedrockTogether</strong>, free on iPhone, iPad and Android:</p>
+        <div class="joinStores">
+            <a class="appStoreLink" data-primary-action data-bt-event="store_click" data-store="app_store" href="{{ site.appstore_link }}" rel="noopener"><img class="appStore" src="{{ '/assets/appstore.png' | relative_url }}" alt="Download BedrockTogether on the App Store" width="141" height="48"></a>
+            <a class="playStoreLink" data-bt-event="store_click" data-store="google_play" href="{{ site.playstore_link }}" rel="noopener"><img class="playStore" src="{{ '/assets/playstore.png' | relative_url }}" alt="Get BedrockTogether on Google Play" width="163" height="48"></a>
+        </div>
+        <p class="joinInstalled"><a href="#steps" data-steps-link data-bt-event="steps_click">Already installed? Follow the steps</a></p>
+    </div>
+
+    <div class="joinShare">
+        <div class="joinShareText">
+            <p class="joinShareLabel">Link for this server</p>
+            <p class="joinShareLink"><a id="connect-link" href="#"></a>
+                <button type="button" class="copyButton" hidden id="connect-copy-link" data-copy-text="" data-copy-label="Link" data-bt-event="copy_join_link">Copy link</button></p>
+        </div>
+    </div>
+</section>
+
+<section id="connect-steps" hidden>
+    <h2 id="steps">Steps</h2>
+    <ol class="joinSteps">
+        <li>Put your phone and your console on the <strong>same Wi-Fi network</strong> (not a guest network, not mobile data).</li>
+        <li>Open <strong>BedrockTogether</strong> and stay on the <strong>LAN</strong> tab. Enter <code class="connectHostText"></code> as the IP and <code class="connectPortText"></code> as the port.</li>
+        <li>Tap <strong>Watch Ad and Run</strong> (in Pro: <strong>Run</strong>). Keep the app open and the screen on.</li>
+        <li>On your console, open Minecraft, go to <strong>Play</strong>, then the <strong>Worlds</strong> tab, and join the LAN game.</li>
+    </ol>
+    <p>Your console found the LAN game but joining fails? Check the address, port and game version, then follow <a href="/troubleshooting/#join-fails">the join fails</a>. No LAN game at all? See <a href="/troubleshooting/#lan-game-missing">the LAN game does not appear</a>.</p>
+    <p>You need Minecraft 1.26.70 or newer and your console's online multiplayer subscription: Xbox, {{ site.data.subscriptions.xbox }}; PlayStation, {{ site.data.subscriptions.playstation }}; Nintendo Switch, {{ site.data.subscriptions.switch }}.</p>
+</section>
+
+<section id="connect-maker" hidden data-server="connect" data-placement="connect_maker" data-copy-scope aria-labelledby="maker-heading">
+    <h2 id="maker-heading">Make a link for your server</h2>
+    <p id="connect-invalid" class="answerBlock" hidden>That link does not contain a valid server address. Ask the sender for the address and port, or make a new link below.</p>
+    <p>Enter your Bedrock server's public address and port. The link works for anyone you send it to, with or without the app. Verified public servers have their own links in the <a href="/guides/">server guides</a>.</p>
+    <form id="maker-form" class="connectMaker" novalidate>
+        <label for="maker-host">Address</label>
+        <input id="maker-host" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="253" placeholder="play.example.com" required>
+        <label for="maker-port">Port</label>
+        <input id="maker-port" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="19132" required>
+        <button type="submit" class="copyButton">Make link</button>
+    </form>
+    <p id="maker-error" class="connectError" role="alert"></p>
+    <div id="maker-result" hidden>
+        <label for="maker-url">Your link</label>
+        <div class="connectResult">
+            <input id="maker-url" type="text" readonly>
+            <button type="button" class="copyButton" hidden data-copy-target="maker-url" data-copy-label="Link" data-bt-event="maker_copy_link">Copy</button>
+        </div>
+        <p><a id="maker-open" href="#">Open the link</a></p>
+    </div>
+    <p class="copyStatus" role="status" aria-live="polite"></p>
+</section>
+
+<script src="{{ '/assets/js/connect.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/join.js' | relative_url }}" defer></script>

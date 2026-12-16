@@ -1475,3 +1475,76 @@ footer {
 	flex-basis: 140px;
 	min-width: 0;
 }
+
+// /connect/ (any server, not reviewed)
+
+.connectWarning {
+	font-size: 14px;
+	background: #fff8e5;
+	border-left: 4px solid #e0a800;
+	padding: 8px 12px;
+	margin: 4px 0 12px 0;
+}
+
+.connectMaker {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 10px 12px;
+	align-items: center;
+	max-width: 520px;
+
+	label {
+		font-weight: 600;
+	}
+
+	input {
+		font: inherit;
+		font-size: 17px;
+		min-height: 44px;
+		padding: 0 10px;
+		border: 1px solid #bbb;
+		border-radius: 8px;
+		min-width: 0;
+	}
+
+	button {
+		grid-column: 2;
+		justify-self: start;
+	}
+}
+
+.connectError {
+	color: #b00020;
+	min-height: 1.4em;
+}
+
+.connectResult {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 6px 0;
+
+	input {
+		font-family: SFMono-Regular, Consolas, Menlo, monospace;
+		font-size: 14px;
+		flex: 1 1 200px;
+		min-width: 0;
+		min-height: 44px;
+		padding: 0 8px;
+		border: 1px solid #ccc;
+		border-radius: 6px;
+	}
+}
+
+#connect-maker .copyButton,
+#connect-maker button {
+	font: inherit;
+	font-size: 15px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid $accent-color;
+	border-radius: 8px;
+	background: #fff;
+	color: $accent-color;
+	cursor: pointer;
+}

@@ -290,7 +290,15 @@ Dir.glob(File.join(site_dir, "join", "*")).each do |d|
   slug = File.basename(d)
   fail!("built /join/#{slug}/ has no join_link record (withdrawn links must not be built)") unless join_slugs.include?(slug)
 end
-sitemap_urls.each { |u| fail!("share link in sitemap: #{u}") if u.include?("/join/") }
+sitemap_urls.each { |u| fail!("share link in sitemap: #{u}") if u.include?("/join/") || u.include?("/connect/") }
+connect = file_for(site_dir, "/connect/")
+if connect.nil?
+  fail!("built /connect/ is missing")
+else
+  ch = File.read(connect)
+  fail!("/connect/ is not noindex") unless ch.include?('<meta name="robots" content="noindex">')
+  fail!("/connect/ must warn that the server is not checked") unless ch.include?("Not checked by BedrockTogether")
+end
 # registry for the apps: exactly the joinable records, with their values
 api = File.join(site_dir, "api", "servers.json")
 if !File.exist?(api)
@@ -314,7 +322,7 @@ else
   begin
     a = JSON.parse(File.read(aasa))
     comps = a.dig("applinks", "details").to_a.flat_map { |d| d["components"].to_a.map { |c| c["/"] } }
-    fail!("apple-app-site-association must only claim /join/ paths: #{comps.inspect}") if comps.empty? || comps.any? { |c| !c.to_s.start_with?("/join/") }
+    fail!("apple-app-site-association must only claim /join/ and /connect/ paths: #{comps.inspect}") if comps.empty? || comps.any? { |c| !c.to_s.start_with?("/join/", "/connect/") }
   rescue JSON::ParserError => e
     fail!("apple-app-site-association is not valid JSON: #{e.message}")
   end

@@ -45,6 +45,10 @@ discord_link                              : https://discord.gg/PDEfcUaKFj
 app_links:
   ios: false
   android: false
+# The custom scheme (bedrocktogether://join/<slug>, bedrocktogether://connect/<host>:<port>).
+# Keep false until app versions that register it are live on BOTH stores: the button would
+# otherwise give an "invalid address" error on older apps. Shown only on phones.
+app_scheme: false
 
 app_icon                                  : /assets/appicon.png                        # Automatically populates if not set and if iOS app ID is set.  Otherwise enter path to icon file manually.
 app_name                                  : BedrockTogether                            # Automatically populates if not set and if iOS app ID is set.  Otherwise enter manually.
