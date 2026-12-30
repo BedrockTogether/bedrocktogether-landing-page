@@ -70,3 +70,79 @@
     - playstation
     - switch
   notes: "Address shown on operator site (store.donutsmp.net header: DONUTSMP.NET); port 19132 confirmed by the BedrockTogether owner, not stated in operator docs; no device test. Operator pages verify.donutsmp.net and support.donutsmp.net were readable; they give no Bedrock address or port."
+
+- slug: justvanilla
+  name: JustVanilla
+  kind: server
+  published: true
+  summary: "A vanilla survival server with Java and Bedrock crossplay. Bedrock players join at bedrock.justvanilla.net."
+  operator_url: https://justvanilla.net/how-to-join
+  source_url: https://justvanilla.net/how-to-join
+  source_quote: "BEDROCK EDITION bedrock.justvanilla.net Port: 19132"
+  checked: 2026-12-30
+  bedrock_address: bedrock.justvanilla.net
+  bedrock_port: 19132
+  java_address: justvanilla.net
+  join_link: true
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Operator page also documents the BedrockTogether LAN steps and asks players not to use the beta Friends broadcast method, so this guide leaves it out. Authenticated NetherNet test join (cmd/joincheck) reached StartGame on 2026-12-30; not tested on a console."
+
+- slug: casescraft
+  name: CasesCraft
+  kind: server
+  published: true
+  summary: "A Russian-language Bedrock survival server at casescraft.org."
+  operator_url: https://casescraft.org/
+  source_url: https://casescraft.org/
+  source_quote: "Адрес и порт CasesCraft.org : 19132"
+  checked: 2026-12-30
+  bedrock_address: casescraft.org
+  bedrock_port: 19132
+  java_address: null
+  join_link: true
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Operator home page shows the address and port (Russian: \"Address and port\"). Also listed on craftradar.ru since 2026-11-28. Authenticated NetherNet test join (cmd/joincheck) reached StartGame on 2026-12-30; not tested on a console."
+
+- slug: knoxlandia
+  name: KnoxLandia
+  kind: server
+  published: true
+  summary: "A Towny survival server where Java and Bedrock players build towns together. Bedrock players join at bedrock.knoxlandia.com."
+  operator_url: https://knoxlandia.com/join/
+  source_url: https://knoxlandia.com/join/
+  source_quote: "Bedrock: bedrock.knoxlandia.com, port 19132."
+  checked: 2026-12-30
+  bedrock_address: bedrock.knoxlandia.com
+  bedrock_port: 19132
+  java_address: play.knoxlandia.com
+  join_link: true
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Operator blog (2026-12-13) says the server is being rebuilt, with a relaunch planned for New Year 2027. Authenticated NetherNet test join (cmd/joincheck) reached StartGame on 2026-12-30; not tested on a console."
+
+- slug: hearthbough
+  name: Hearthbough
+  kind: server
+  published: true
+  summary: "A Bedrock server whose join page gives play.hearthbough.com on port 19133 for consoles. Phones and Windows use port 19132."
+  operator_url: https://hearthbough.com/join/
+  source_url: https://hearthbough.com/join/
+  source_quote: "Type in our address and start it: play.hearthbough.com , port 19133 ."
+  checked: 2026-12-30
+  bedrock_address: play.hearthbough.com
+  bedrock_port: 19133
+  java_address: null
+  join_link: true
+  consoles:
+    - xbox
+    - playstation
+    - switch
+  notes: "Operator page gives port 19133 for consoles (through BedrockTogether) and 19132 for phones and Windows; both reached StartGame in authenticated NetherNet test joins (cmd/joincheck) on 2026-12-30. Survival is closed while the operator rebuilds it. Not tested on a console."
